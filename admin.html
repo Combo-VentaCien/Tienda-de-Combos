@@ -3,113 +3,147 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Combos · VENTACIEN</title>
+<title>Admin · VentaCien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--azul:#0b2e59;--azul2:#123c7a;--amarillo:#ffd400;--amarillo2:#e6bf00;--bg:#f4f6fa;--texto:#12233d;--muted:#5b6b82;--linea:#dfe5ee;--verde:#0e9f6e;--rojo:#d92d20;--radio:12px}
+:root{
+  --azul: #0A2A66;
+  --azul-claro: #1565C0;
+  --amarillo: #FFC107;
+  --amarillo-hover: #FFA000;
+  --bg: #F4F7F6;
+  --texto: #2C3E50;
+  --muted: #64748B;
+  --linea: #E2E8F0;
+  --verde: #10B981;
+  --rojo: #EF4444;
+  --radio: 16px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--texto);font-size:15px;line-height:1.5}
-button{cursor:pointer;font-family:inherit;border:none;background:none}
-input,select{font-family:inherit;font-size:14px}
-.hdr{background:var(--azul);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:50}
-.hdr-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.logo{width:40px;height:40px;border-radius:10px;background:var(--amarillo);color:var(--azul);display:grid;place-items:center;font-weight:900;font-size:16px}
-.hdr-title{font-size:16px;font-weight:800;flex:1}
-.hdr-title small{display:block;font-size:11px;opacity:.7;font-weight:400}
-.hdr-link{color:#a9c2e4;font-size:12px;text-decoration:none}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 14px 80px}
-.login-wrap{min-height:80vh;display:grid;place-items:center}
-.login-card{background:#fff;border-radius:16px;padding:32px 26px;max-width:380px;width:100%;box-shadow:0 8px 30px rgba(9,30,66,.15);text-align:center}
-.login-card h2{font-size:22px;color:var(--azul);margin-bottom:8px}
-.login-card p{color:var(--muted);font-size:13.5px;margin-bottom:20px}
-.login-card input{width:100%;padding:12px 14px;border:1.5px solid var(--linea);border-radius:10px;margin-bottom:12px;font-size:14px}
+body{font-family:'Nunito', sans-serif;background:var(--bg);color:var(--texto);font-size:15px;line-height:1.5}
+button{cursor:pointer;font-family:inherit;border:none;background:none;font-weight:800}
+input,select{font-family:inherit;font-size:14px;font-weight:700}
+
+/* LOGIN */
+.login-wrap{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg, var(--azul), var(--azul-claro));padding:20px}
+.login-card{background:#fff;border-radius:20px;padding:40px 30px;max-width:400px;width:100%;box-shadow:0 20px 40px rgba(0,0,0,.2);text-align:center;border-top:6px solid var(--amarillo)}
+.login-card .brand-title{font-size:32px;font-weight:900;letter-spacing:-1px;margin-bottom:8px}
+.login-card .brand-title .v{color:var(--azul)}
+.login-card .brand-title .c{color:var(--amarillo)}
+.login-card h2{font-size:20px;color:var(--azul);margin-bottom:8px}
+.login-card p{color:var(--muted);font-size:14px;margin-bottom:24px;font-weight:600}
+.login-card input{width:100%;padding:14px 16px;border:2px solid var(--linea);border-radius:12px;margin-bottom:16px;font-size:15px;font-weight:700;text-align:center;letter-spacing:2px}
 .login-card input:focus{outline:none;border-color:var(--azul)}
-.login-card .err{color:var(--rojo);font-size:12px;min-height:16px;margin-bottom:10px}
-.btn{padding:11px 18px;border-radius:10px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px;justify-content:center;transition:.18s}
-.btn-primary{background:var(--azul);color:#fff}
-.btn-primary:hover{background:var(--azul2)}
-.btn-yellow{background:var(--amarillo);color:var(--azul)}
-.btn-yellow:hover{background:var(--amarillo2)}
-.btn-ghost{background:#fff;border:1.5px solid var(--linea);color:var(--azul)}
-.btn-ghost:hover{background:var(--bg)}
+.login-card .err{color:var(--rojo);font-size:13px;font-weight:700;min-height:20px;margin-bottom:12px}
+
+/* APP HEADER */
+.hdr{background:#fff;border-bottom:3px solid var(--amarillo);padding:14px 20px;position:sticky;top:0;z-index:50;box-shadow:0 4px 15px rgba(0,0,0,.05)}
+.hdr-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.logo-box{font-size:22px;font-weight:900;letter-spacing:-0.5px;line-height:1}
+.logo-box .v{color:var(--azul)}
+.logo-box .c{color:var(--amarillo)}
+.hdr-title{font-size:14px;font-weight:800;color:var(--azul);flex:1;text-transform:uppercase;letter-spacing:1px;margin-left:10px;border-left:2px solid var(--linea);padding-left:16px}
+.hdr-link{color:var(--azul-claro);font-size:13px;font-weight:800;text-decoration:none;padding:8px 12px;border-radius:8px;transition:.2s}
+.hdr-link:hover{background:#F0F9FF}
+
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+.btn{padding:12px 20px;border-radius:12px;font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:8px;justify-content:center;transition:.2s}
+.btn-primary{background:var(--azul);color:#fff;box-shadow:0 4px 12px rgba(10,42,102,.2)}
+.btn-primary:hover{background:var(--azul-claro);transform:translateY(-1px)}
+.btn-yellow{background:var(--amarillo);color:var(--azul);box-shadow:0 4px 12px rgba(255,193,7,.3)}
+.btn-yellow:hover{background:var(--amarillo-hover);transform:translateY(-1px)}
+.btn-ghost{background:#fff;border:2px solid var(--linea);color:var(--azul)}
+.btn-ghost:hover{background:#F8FAFC;border-color:var(--azul)}
 .btn-danger{background:var(--rojo);color:#fff}
-.btn-sm{padding:6px 11px;font-size:12px;border-radius:7px}
+.btn-sm{padding:7px 12px;font-size:12px;border-radius:8px}
 .btn-block{width:100%}
-.tabs{display:flex;gap:6px;background:#fff;border-radius:12px;padding:5px;box-shadow:0 2px 10px rgba(9,30,66,.06);margin-bottom:20px;overflow-x:auto}
-.tab{padding:10px 16px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap}
-.tab:hover{background:var(--bg);color:var(--texto)}
+
+.tabs{display:flex;gap:8px;background:#fff;border-radius:12px;padding:6px;box-shadow:0 4px 15px rgba(0,0,0,.03);margin-bottom:24px;overflow-x:auto}
+.tab{padding:12px 20px;border-radius:10px;font-size:14px;font-weight:800;color:var(--muted);white-space:nowrap;transition:.2s}
+.tab:hover{background:#F8FAFC;color:var(--azul)}
 .tab.active{background:var(--azul);color:#fff}
-.card{background:#fff;border-radius:var(--radio);padding:18px;box-shadow:0 2px 10px rgba(9,30,66,.06);margin-bottom:18px}
-.card-title{font-size:15px;font-weight:800;color:var(--azul);margin-bottom:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
-.stat{background:#fff;border-radius:var(--radio);padding:16px;box-shadow:0 2px 10px rgba(9,30,66,.06)}
-.stat .n{font-size:28px;font-weight:900;color:var(--azul);line-height:1}
-.stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px;font-weight:700}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:12px;font-weight:700;color:var(--azul);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
-.field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--linea);border-radius:9px;font-size:14px}
+
+.card{background:#fff;border-radius:var(--radio);padding:24px;box-shadow:0 4px 15px rgba(0,0,0,.03);margin-bottom:20px;border:1px solid var(--linea)}
+.card-title{font-size:18px;font-weight:900;color:var(--azul);margin-bottom:16px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px}
+.stat{background:#fff;border-radius:var(--radio);padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.03);border:1px solid var(--linea);text-align:center}
+.stat .n{font-size:32px;font-weight:900;color:var(--azul);line-height:1}
+.stat .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:6px;font-weight:800}
+
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;font-weight:800;color:var(--azul);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.field input,.field select{width:100%;padding:12px 14px;border:2px solid var(--linea);border-radius:10px;font-size:14px;font-weight:700}
 .field input:focus,.field select:focus{outline:none;border-color:var(--azul)}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:9px 10px;border-bottom:2px solid var(--linea);font-weight:700;white-space:nowrap}
-td{padding:10px;border-bottom:1px solid #eef1f6;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:12px 10px;border-bottom:2px solid var(--linea);font-weight:800;white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid #F1F5F9;vertical-align:middle;font-weight:700;color:var(--texto)}
 tr:last-child td{border-bottom:0}
 .num{text-align:right}
-.pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
-.pill.on{background:#e6f7f0;color:var(--verde)}
-.pill.off{background:#fde8e7;color:var(--rojo)}
-.pill.warn{background:#fff8e1;color:#8a6d00}
-.actions-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.row-actions{display:flex;gap:5px;justify-content:flex-end}
-.combos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.combo-card{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:16px;box-shadow:0 2px 10px rgba(9,30,66,.06)}
-.combo-card.off{opacity:.55}
-.combo-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
-.combo-head h4{font-size:14px;font-weight:800;color:var(--azul)}
-.combo-price{font-size:18px;font-weight:900;color:var(--azul)}
-.combo-items{font-size:12.5px;color:var(--muted);line-height:1.6;max-height:100px;overflow:auto;margin-bottom:12px}
-.overlay{position:fixed;inset:0;background:rgba(4,24,47,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.pill{font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.pill.on{background:#DCFCE7;color:#166534}
+.pill.off{background:#FEE2E2;color:#991B1B}
+.pill.warn{background:#FEF3C7;color:#92400E}
+.actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row-actions{display:flex;gap:6px;justify-content:flex-end}
+
+.combos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.combo-card{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:20px;box-shadow:0 4px 15px rgba(0,0,0,.03);transition:.2s}
+.combo-card:hover{box-shadow:0 8px 25px rgba(0,0,0,.08)}
+.combo-card.off{opacity:.6}
+.combo-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.combo-head h4{font-size:16px;font-weight:900;color:var(--azul)}
+.combo-price{font-size:20px;font-weight:900;color:var(--azul)}
+.combo-items{font-size:13px;color:var(--muted);font-weight:600;line-height:1.6;max-height:110px;overflow:auto;margin-bottom:16px;padding-right:5px}
+
+.overlay{position:fixed;inset:0;background:rgba(10,42,102,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto;backdrop-filter:blur(2px)}
 .overlay.open{display:flex}
-.modal{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--linea)}
-.modal-head h3{font-size:17px;color:var(--azul)}
-.modal-close{width:32px;height:32px;border-radius:8px;background:var(--bg);font-size:16px;font-weight:800;color:var(--muted)}
-.modal-close:hover{background:#e3e9f3}
-.picker{display:grid;grid-template-columns:1fr 100px auto;gap:8px;margin-bottom:12px;align-items:end}
+.modal{background:#fff;border-radius:20px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:16px;border-bottom:2px solid var(--linea)}
+.modal-head h3{font-size:20px;color:var(--azul);font-weight:900}
+.modal-close{width:36px;height:36px;border-radius:10px;background:var(--bg);font-size:18px;font-weight:900;color:var(--muted);transition:.2s}
+.modal-close:hover{background:#E2E8F0;color:var(--rojo)}
+
+.picker{display:grid;grid-template-columns:1fr 100px auto;gap:12px;margin-bottom:16px;align-items:end}
 @media(max-width:600px){.picker{grid-template-columns:1fr 80px auto}}
-.draft-list{list-style:none;border:1px solid var(--linea);border-radius:10px;max-height:280px;overflow:auto;margin-bottom:12px}
-.draft-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #eef1f6;font-size:13.5px}
+.draft-list{list-style:none;border:2px solid var(--linea);border-radius:12px;max-height:280px;overflow:auto;margin-bottom:20px}
+.draft-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #F1F5F9;font-size:14px;font-weight:700}
 .draft-list li:last-child{border-bottom:0}
-.draft-list .q{font-weight:800;color:var(--azul);min-width:40px}
-.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--azul);color:#fff;padding:12px 20px;border-radius:10px;font-size:13.5px;font-weight:600;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.draft-list .q{font-weight:900;color:var(--azul);min-width:40px}
+.empty{padding:20px;text-align:center;color:var(--muted);font-size:14px;font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--azul);color:#fff;padding:14px 24px;border-radius:12px;font-size:14px;font-weight:800;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px);text-align:center}
 .toast.ok{background:var(--verde)}
 .toast.err{background:var(--rojo)}
-.aviso{background:#fff8e1;border:1px solid #ffe08a;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#8a6d00;line-height:1.6;margin-bottom:14px}
-.aviso strong{color:var(--rojo)}
-@media(max-width:600px){.hdr-title{font-size:14px}.combo-head h4{font-size:13px}.stat .n{font-size:22px}}
+
+.aviso{background:#FFFDF5;border:2px solid var(--amarillo);border-radius:12px;padding:16px;font-size:13px;color:#92400E;line-height:1.6;margin-bottom:20px;font-weight:700}
 </style>
 </head>
 <body>
 
 <div id="loginScreen" class="login-wrap">
   <form class="login-card" id="loginForm">
-    <div class="logo" style="margin:0 auto 14px">VC</div>
-    <h2>Acceso privado</h2>
-    <p>Panel de administración de combos VENTACIEN</p>
-    <input type="password" id="passInput" placeholder="Contraseña" required autocomplete="current-password">
+    <div class="brand-title"><span class="v">Venta</span><span class="c">Cien</span> 🛒</div>
+    <h2>Acceso Administrativo</h2>
+    <p>Ingresa tu contraseña para gestionar los combos</p>
+    <input type="password" id="passInput" placeholder="••••••••" required autocomplete="current-password">
     <div class="err" id="loginErr"></div>
-    <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+    <button type="submit" class="btn btn-primary btn-block">Entrar al Panel</button>
   </form>
 </div>
 
 <div id="appScreen" style="display:none">
   <header class="hdr">
     <div class="hdr-in">
-      <div class="logo">VC</div>
-      <div class="hdr-title">VENTACIEN · Admin Combos<small>Productos, combos y precios</small></div>
-      <a href="index.html" class="hdr-link">← Página pública</a>
+      <div class="logo-box"><span class="v">Venta</span><span class="c">Cien</span></div>
+      <div class="hdr-title">Panel de Control</div>
+      <a href="index.html" class="hdr-link" target="_blank">👁️ Ver Página Pública</a>
     </div>
   </header>
   <div class="wrap">
@@ -124,20 +158,20 @@ tr:last-child td{border-bottom:0}
     <section id="tab-inicio" class="tab-content">
       <div class="stats" id="stats"></div>
       <div class="card">
-        <h3 class="card-title">Acciones rápidas</h3>
+        <h3 class="card-title">Acciones Rápidas</h3>
         <div class="actions-row">
-          <button class="btn btn-yellow" id="seedBtn">📥 Cargar datos iniciales (34 productos + 18 combos)</button>
+          <button class="btn btn-yellow" id="seedBtn">📥 Cargar datos iniciales (Excel)</button>
           <button class="btn btn-ghost" id="downloadBtn">⬇ Descargar JSON</button>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:10px">Si es la primera vez, carga los datos iniciales del Excel. Luego publica en GitHub para que los gestores vean los combos.</p>
+        <p class="hint" style="margin-top:12px; font-size:13px; color:var(--muted)">Si es la primera vez, carga los datos del Excel. Luego ve a "Publicar" para actualizar la página de los gestores.</p>
       </div>
     </section>
 
     <section id="tab-productos" class="tab-content" hidden>
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap">
-          <h3 class="card-title" style="margin:0">Productos</h3>
-          <button class="btn btn-primary" id="newProductBtn">+ Nuevo producto</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap">
+          <h3 class="card-title" style="margin:0">Catálogo de Productos</h3>
+          <button class="btn btn-primary" id="newProductBtn">+ Nuevo Producto</button>
         </div>
         <div class="table-wrap">
           <table><thead><tr><th>Producto</th><th>Presentación</th><th class="num">Costo USD</th><th>Estado</th><th class="num">Acciones</th></tr></thead>
@@ -148,9 +182,9 @@ tr:last-child td{border-bottom:0}
 
     <section id="tab-combos" class="tab-content" hidden>
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap">
-          <h3 class="card-title" style="margin:0">Combos oficiales</h3>
-          <button class="btn btn-primary" id="newComboBtn">+ Nuevo combo</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap">
+          <h3 class="card-title" style="margin:0">Combos Oficiales</h3>
+          <button class="btn btn-primary" id="newComboBtn">+ Nuevo Combo</button>
         </div>
         <div class="combos-grid" id="combosGrid"></div>
       </div>
@@ -158,7 +192,7 @@ tr:last-child td{border-bottom:0}
 
     <section id="tab-config" class="tab-content" hidden>
       <div class="card">
-        <h3 class="card-title">Configuración de precios (combos personalizados)</h3>
+        <h3 class="card-title">Configuración de Precios (Combos Personalizados)</h3>
         <form id="configForm">
           <div class="grid-2">
             <div class="field"><label>Entrega (USD)</label><input type="number" id="cfgDelivery" step="0.01" min="0" required></div>
@@ -167,7 +201,7 @@ tr:last-child td{border-bottom:0}
             <div class="field"><label>Ganancia mínima (USD)</label><input type="number" id="cfgProfit" step="0.01" min="0" required></div>
             <div class="field"><label>Redondeo (múltiplo de USD)</label><input type="number" id="cfgRounding" step="0.01" min="1" required></div>
           </div>
-          <button type="submit" class="btn btn-primary">Guardar configuración</button>
+          <button type="submit" class="btn btn-primary">Guardar Configuración</button>
         </form>
       </div>
     </section>
@@ -175,52 +209,52 @@ tr:last-child td{border-bottom:0}
     <section id="tab-publicar" class="tab-content" hidden>
       <div class="card">
         <h3 class="card-title">🚀 Publicar en GitHub</h3>
-        <div class="aviso"><strong>⚠️ Importante:</strong> Los costos se publican en el JSON. Cualquiera con F12 podría verlos. Para uso normal no es problema; si quieres blindarlo, migra a Supabase.</div>
+        <div class="aviso">⚠️ <strong>Aviso:</strong> Los costos se publican en el JSON. Cualquiera con conocimientos técnicos podría verlos. Para el uso diario con gestores no hay problema, pero tenlo en cuenta.</div>
         <div class="grid-2">
           <div class="field"><label>Repositorio (usuario/repo)</label><input type="text" id="gitRepo" placeholder="ej: miUsuario/ventacien-combos"></div>
           <div class="field"><label>Token de GitHub</label><input type="password" id="gitToken" placeholder="ghp_..."></div>
         </div>
         <div class="actions-row">
-          <button class="btn btn-primary" id="saveGitBtn">💾 Guardar</button>
+          <button class="btn btn-ghost" id="saveGitBtn">💾 Guardar Credenciales</button>
           <button class="btn btn-yellow" id="publishBtn">🚀 Publicar combos-data.json</button>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:10px">Token: Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new → marca <strong>repo</strong>.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px;font-weight:600">Token: Settings → Developer settings → Personal access tokens (classic) → Generate new → marca <strong>repo</strong>.</p>
       </div>
     </section>
   </div>
 </div>
 
 <div class="overlay" id="productModal"><div class="modal">
-  <div class="modal-head"><h3 id="productModalTitle">Nuevo producto</h3><button class="modal-close" data-close-modal>✕</button></div>
+  <div class="modal-head"><h3 id="productModalTitle">Nuevo Producto</h3><button class="modal-close" data-close-modal>✕</button></div>
   <form id="productForm">
-    <div class="field"><label>Nombre *</label><input type="text" id="pName" required></div>
+    <div class="field"><label>Nombre del producto *</label><input type="text" id="pName" required></div>
     <div class="grid-2">
       <div class="field"><label>Presentación</label><input type="text" id="pPresentation" value="UNIDAD"></div>
       <div class="field"><label>Costo USD (privado)</label><input type="number" id="pCost" step="0.0001" min="0" value="0"></div>
     </div>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Si el costo es 0, el gestor verá "CONSULTAR ADMINISTRACIÓN".</p>
-    <div class="field" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="pActive" checked style="width:auto"><label for="pActive" style="margin:0;text-transform:none">Producto activo</label></div>
-    <div class="actions-row"><button type="submit" class="btn btn-primary">Guardar</button><button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button></div>
+    <p style="font-size:13px;color:var(--rojo);margin-bottom:16px;font-weight:700">* Si el costo es 0, el gestor verá "CONSULTAR ADMINISTRACIÓN".</p>
+    <div class="field" style="display:flex;align-items:center;gap:10px;margin-top:20px"><input type="checkbox" id="pActive" checked style="width:20px;height:20px"><label for="pActive" style="margin:0;text-transform:none;font-size:14px">Producto disponible para la venta</label></div>
+    <div class="actions-row"><button type="submit" class="btn btn-primary">Guardar Producto</button><button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button></div>
   </form>
 </div></div>
 
 <div class="overlay" id="comboModal"><div class="modal">
-  <div class="modal-head"><h3 id="comboModalTitle">Nuevo combo</h3><button class="modal-close" data-close-modal>✕</button></div>
+  <div class="modal-head"><h3 id="comboModalTitle">Nuevo Combo</h3><button class="modal-close" data-close-modal>✕</button></div>
   <form id="comboForm">
     <div class="grid-2">
       <div class="field"><label>Número *</label><input type="number" id="cNumber" min="1" required></div>
       <div class="field"><label>Nombre visible *</label><input type="text" id="cName" required></div>
     </div>
     <div class="field"><label>Precio final USD *</label><input type="number" id="cPrice" step="0.01" min="0" required></div>
-    <div class="field" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cAvailable" checked style="width:auto"><label for="cAvailable" style="margin:0;text-transform:none">Disponible</label></div>
-    <p style="font-size:13px;font-weight:700;color:var(--azul);margin:16px 0 8px">Contenido del combo</p>
+    <div class="field" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="cAvailable" checked style="width:20px;height:20px"><label for="cAvailable" style="margin:0;text-transform:none;font-size:14px">Combo Disponible</label></div>
+    <h4 style="font-size:14px;font-weight:900;color:var(--azul);margin:24px 0 12px;text-transform:uppercase;">Contenido del combo</h4>
     <div class="picker">
       <div class="field" style="margin:0"><label>Producto</label><select id="cProductSelect"></select></div>
       <div class="field" style="margin:0"><label>Cantidad</label><input type="number" id="cItemQty" step="0.1" min="0.1" value="1"></div>
-      <button type="button" class="btn btn-ghost" id="cAddItem">Añadir</button>
+      <button type="button" class="btn btn-primary" id="cAddItem">+</button>
     </div>
     <ul class="draft-list" id="draftList"></ul>
-    <div class="actions-row"><button type="submit" class="btn btn-primary">Guardar combo</button><button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button></div>
+    <div class="actions-row"><button type="submit" class="btn btn-primary">Guardar Combo</button><button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button></div>
   </form>
 </div></div>
 
@@ -268,15 +302,14 @@ function renderStats(){
   const availCombos=state.combos.filter(c=>c.available).length;
   $("#stats").innerHTML=`
     <div class="stat"><div class="n">${state.products.length}</div><div class="l">Productos</div></div>
-    <div class="stat"><div class="n">${withCost}</div><div class="l">Con costo</div></div>
-    <div class="stat"><div class="n">${active}</div><div class="l">Activos</div></div>
+    <div class="stat"><div class="n">${withCost}</div><div class="l">Con Costo</div></div>
     <div class="stat"><div class="n">${state.combos.length}</div><div class="l">Combos</div></div>
     <div class="stat"><div class="n">${availCombos}</div><div class="l">Disponibles</div></div>`;
 }
 
 function renderProducts(){
   const body=$("#productsBody");
-  if(!state.products.length){body.innerHTML='<tr><td colspan="5" class="empty">No hay productos. Pulsa "+ Nuevo producto" o carga los datos iniciales.</td></tr>';return;}
+  if(!state.products.length){body.innerHTML='<tr><td colspan="5" class="empty">No hay productos. Pulsa "+ Nuevo Producto" o carga los datos iniciales.</td></tr>';return;}
   body.innerHTML=state.products.map(p=>{
     const cost=Number(p.cost)||0;
     const costHtml=cost>0?money(cost):'<span class="pill warn">SIN COSTO</span>';
@@ -287,7 +320,7 @@ function renderProducts(){
       <td><span class="pill ${p.active?"on":"off"}">${p.active?"Activo":"Inactivo"}</span></td>
       <td class="num"><div class="row-actions">
         <button class="btn btn-ghost btn-sm" data-edit-p="${esc(p.id)}">Editar</button>
-        <button class="btn btn-ghost btn-sm" data-toggle-p="${esc(p.id)}">${p.active?"Desactivar":"Activar"}</button>
+        <button class="btn btn-ghost btn-sm" data-toggle-p="${esc(p.id)}">${p.active?"Ocultar":"Mostrar"}</button>
         <button class="btn btn-danger btn-sm" data-del-p="${esc(p.id)}">✕</button>
       </div></td>
     </tr>`;
@@ -298,7 +331,7 @@ function renderProducts(){
     if(p){p.active=!p.active;saveLocal();renderAll();toast("Estado actualizado","ok");}
   }));
   $$("[data-del-p]").forEach(b=>b.addEventListener("click",()=>{
-    if(!confirm("¿Eliminar este producto?"))return;
+    if(!confirm("¿Eliminar este producto permanentemente?"))return;
     const id=b.dataset.delP;
     if(state.combos.some(c=>c.items.some(i=>i.productId===id))){toast("El producto está en un combo","err");return;}
     state.products=state.products.filter(p=>p.id!==id);
@@ -308,7 +341,7 @@ function renderProducts(){
 
 function renderCombos(){
   const grid=$("#combosGrid");
-  if(!state.combos.length){grid.innerHTML='<div class="card"><p class="empty">No hay combos. Pulsa "+ Nuevo combo" o carga los datos iniciales.</p></div>';return;}
+  if(!state.combos.length){grid.innerHTML='<div class="card"><p class="empty">No hay combos. Pulsa "+ Nuevo Combo" o carga los datos iniciales.</p></div>';return;}
   grid.innerHTML=state.combos.map(c=>{
     const summary=c.items.map(i=>{const p=state.products.find(x=>x.id===i.productId);return p?`${qty(i.qty)} × ${p.name}`:"";}).filter(Boolean).join(" · ");
     return `<div class="combo-card ${c.available?"":"off"}">
@@ -317,7 +350,7 @@ function renderCombos(){
       <div class="combo-items">${esc(summary)||"Sin productos"}</div>
       <div class="row-actions">
         <button class="btn btn-ghost btn-sm" data-edit-c="${esc(c.id)}">Editar</button>
-        <button class="btn btn-ghost btn-sm" data-toggle-c="${esc(c.id)}">${c.available?"Agotar":"Disponible"}</button>
+        <button class="btn btn-ghost btn-sm" data-toggle-c="${esc(c.id)}">${c.available?"Agotar":"Activar"}</button>
         <button class="btn btn-danger btn-sm" data-del-c="${esc(c.id)}">✕</button>
       </div>
     </div>`;
@@ -328,7 +361,7 @@ function renderCombos(){
     if(c){c.available=!c.available;saveLocal();renderAll();toast("Combo actualizado","ok");}
   }));
   $$("[data-del-c]").forEach(b=>b.addEventListener("click",()=>{
-    if(!confirm("¿Eliminar este combo?"))return;
+    if(!confirm("¿Eliminar este combo permanentemente?"))return;
     state.combos=state.combos.filter(c=>c.id!==b.dataset.delC);
     saveLocal();renderAll();toast("Combo eliminado","ok");
   }));
@@ -359,7 +392,7 @@ $("#newProductBtn").addEventListener("click",()=>openProductModal(null));
 function openProductModal(id){
   editingProductId=id;
   const p=id?state.products.find(x=>x.id===id):null;
-  $("#productModalTitle").textContent=p?"Editar producto":"Nuevo producto";
+  $("#productModalTitle").textContent=p?"Editar Producto":"Nuevo Producto";
   $("#pName").value=p?p.name:"";
   $("#pPresentation").value=p?p.presentation:"UNIDAD";
   $("#pCost").value=p?p.cost:0;
@@ -390,7 +423,7 @@ $("#newComboBtn").addEventListener("click",()=>openComboModal(null));
 function openComboModal(id){
   editingComboId=id;
   const c=id?state.combos.find(x=>x.id===id):null;
-  $("#comboModalTitle").textContent=c?"Editar combo":"Nuevo combo";
+  $("#comboModalTitle").textContent=c?"Editar Combo":"Nuevo Combo";
   $("#cNumber").value=c?c.number:(state.combos.reduce((m,x)=>Math.max(m,x.number||0),0)+1);
   $("#cName").value=c?c.name:"COMBO "+(state.combos.length+1);
   $("#cPrice").value=c?c.price:0;
