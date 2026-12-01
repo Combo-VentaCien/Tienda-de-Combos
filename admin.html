@@ -1,174 +1,566 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VentaCien – Administración</title>
-<meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="css/styles.css">
-<link rel="stylesheet" href="css/admin.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/config.js"></script>
-<script src="js/supabaseClient.js"></script>
-<script src="js/ui.js" defer></script>
-<script src="js/admin.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Combos · VENTACIEN</title>
+<style>
+:root{--azul:#0b2e59;--azul2:#123c7a;--amarillo:#ffd400;--amarillo2:#e6bf00;--bg:#f4f6fa;--texto:#12233d;--muted:#5b6b82;--linea:#dfe5ee;--verde:#0e9f6e;--rojo:#d92d20;--radio:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--texto);font-size:15px;line-height:1.5}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+input,select{font-family:inherit;font-size:14px}
+.hdr{background:var(--azul);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:50}
+.hdr-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--amarillo);color:var(--azul);display:grid;place-items:center;font-weight:900;font-size:16px}
+.hdr-title{font-size:16px;font-weight:800;flex:1}
+.hdr-title small{display:block;font-size:11px;opacity:.7;font-weight:400}
+.hdr-link{color:#a9c2e4;font-size:12px;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 14px 80px}
+.login-wrap{min-height:80vh;display:grid;place-items:center}
+.login-card{background:#fff;border-radius:16px;padding:32px 26px;max-width:380px;width:100%;box-shadow:0 8px 30px rgba(9,30,66,.15);text-align:center}
+.login-card h2{font-size:22px;color:var(--azul);margin-bottom:8px}
+.login-card p{color:var(--muted);font-size:13.5px;margin-bottom:20px}
+.login-card input{width:100%;padding:12px 14px;border:1.5px solid var(--linea);border-radius:10px;margin-bottom:12px;font-size:14px}
+.login-card input:focus{outline:none;border-color:var(--azul)}
+.login-card .err{color:var(--rojo);font-size:12px;min-height:16px;margin-bottom:10px}
+.btn{padding:11px 18px;border-radius:10px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:7px;justify-content:center;transition:.18s}
+.btn-primary{background:var(--azul);color:#fff}
+.btn-primary:hover{background:var(--azul2)}
+.btn-yellow{background:var(--amarillo);color:var(--azul)}
+.btn-yellow:hover{background:var(--amarillo2)}
+.btn-ghost{background:#fff;border:1.5px solid var(--linea);color:var(--azul)}
+.btn-ghost:hover{background:var(--bg)}
+.btn-danger{background:var(--rojo);color:#fff}
+.btn-sm{padding:6px 11px;font-size:12px;border-radius:7px}
+.btn-block{width:100%}
+.tabs{display:flex;gap:6px;background:#fff;border-radius:12px;padding:5px;box-shadow:0 2px 10px rgba(9,30,66,.06);margin-bottom:20px;overflow-x:auto}
+.tab{padding:10px 16px;border-radius:9px;font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.tab:hover{background:var(--bg);color:var(--texto)}
+.tab.active{background:var(--azul);color:#fff}
+.card{background:#fff;border-radius:var(--radio);padding:18px;box-shadow:0 2px 10px rgba(9,30,66,.06);margin-bottom:18px}
+.card-title{font-size:15px;font-weight:800;color:var(--azul);margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:#fff;border-radius:var(--radio);padding:16px;box-shadow:0 2px 10px rgba(9,30,66,.06)}
+.stat .n{font-size:28px;font-weight:900;color:var(--azul);line-height:1}
+.stat .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-top:4px;font-weight:700}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--azul);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
+.field input,.field select{width:100%;padding:10px 12px;border:1.5px solid var(--linea);border-radius:9px;font-size:14px}
+.field input:focus,.field select:focus{outline:none;border-color:var(--azul)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);padding:9px 10px;border-bottom:2px solid var(--linea);font-weight:700;white-space:nowrap}
+td{padding:10px;border-bottom:1px solid #eef1f6;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.num{text-align:right}
+.pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pill.on{background:#e6f7f0;color:var(--verde)}
+.pill.off{background:#fde8e7;color:var(--rojo)}
+.pill.warn{background:#fff8e1;color:#8a6d00}
+.actions-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row-actions{display:flex;gap:5px;justify-content:flex-end}
+.combos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.combo-card{background:#fff;border:1px solid var(--linea);border-radius:var(--radio);padding:16px;box-shadow:0 2px 10px rgba(9,30,66,.06)}
+.combo-card.off{opacity:.55}
+.combo-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px}
+.combo-head h4{font-size:14px;font-weight:800;color:var(--azul)}
+.combo-price{font-size:18px;font-weight:900;color:var(--azul)}
+.combo-items{font-size:12.5px;color:var(--muted);line-height:1.6;max-height:100px;overflow:auto;margin-bottom:12px}
+.overlay{position:fixed;inset:0;background:rgba(4,24,47,.6);z-index:200;display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:16px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--linea)}
+.modal-head h3{font-size:17px;color:var(--azul)}
+.modal-close{width:32px;height:32px;border-radius:8px;background:var(--bg);font-size:16px;font-weight:800;color:var(--muted)}
+.modal-close:hover{background:#e3e9f3}
+.picker{display:grid;grid-template-columns:1fr 100px auto;gap:8px;margin-bottom:12px;align-items:end}
+@media(max-width:600px){.picker{grid-template-columns:1fr 80px auto}}
+.draft-list{list-style:none;border:1px solid var(--linea);border-radius:10px;max-height:280px;overflow:auto;margin-bottom:12px}
+.draft-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #eef1f6;font-size:13.5px}
+.draft-list li:last-child{border-bottom:0}
+.draft-list .q{font-weight:800;color:var(--azul);min-width:40px}
+.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--azul);color:#fff;padding:12px 20px;border-radius:10px;font-size:13.5px;font-weight:600;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.toast.ok{background:var(--verde)}
+.toast.err{background:var(--rojo)}
+.aviso{background:#fff8e1;border:1px solid #ffe08a;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#8a6d00;line-height:1.6;margin-bottom:14px}
+.aviso strong{color:var(--rojo)}
+@media(max-width:600px){.hdr-title{font-size:14px}.combo-head h4{font-size:13px}.stat .n{font-size:22px}}
+</style>
 </head>
-<body class="admin-body">
+<body>
 
-<!-- ============ LOGIN ============ -->
-<div id="login-screen" class="login-screen">
-  <form id="login-form" class="login-card" autocomplete="on">
-    <div class="login-brand">
-      <div class="brand-mark">VC</div>
-      <div>
-        <h1>VENTACIEN</h1>
-        <p>Panel de administración</p>
-      </div>
-    </div>
-    <label class="field">
-      <span>Correo electrónico</span>
-      <input type="email" id="login-email" required autocomplete="username">
-    </label>
-    <label class="field">
-      <span>Contraseña</span>
-      <input type="password" id="login-password" required autocomplete="current-password">
-    </label>
-    <button type="submit" class="btn btn-primary btn-block" id="login-btn">Entrar</button>
-    <p class="error-text" id="login-error" hidden></p>
+<div id="loginScreen" class="login-wrap">
+  <form class="login-card" id="loginForm">
+    <div class="logo" style="margin:0 auto 14px">VC</div>
+    <h2>Acceso privado</h2>
+    <p>Panel de administración de combos VENTACIEN</p>
+    <input type="password" id="passInput" placeholder="Contraseña" required autocomplete="current-password">
+    <div class="err" id="loginErr"></div>
+    <button type="submit" class="btn btn-primary btn-block">Entrar</button>
   </form>
 </div>
 
-<!-- ============ APP ============ -->
-<div id="admin-app" class="admin-shell" hidden>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-brand">
-      <div class="brand-mark">VC</div>
-      <div>
-        <strong>VENTACIEN</strong>
-        <small>Administración</small>
-      </div>
+<div id="appScreen" style="display:none">
+  <header class="hdr">
+    <div class="hdr-in">
+      <div class="logo">VC</div>
+      <div class="hdr-title">VENTACIEN · Admin Combos<small>Productos, combos y precios</small></div>
+      <a href="index.html" class="hdr-link">← Página pública</a>
     </div>
-    <nav class="sidebar-nav">
-      <button class="nav-item is-active" data-section="inicio">📊 Inicio</button>
-      <button class="nav-item" data-section="productos">📦 Productos</button>
-      <button class="nav-item" data-section="combos">🎁 Combos oficiales</button>
-      <button class="nav-item" data-section="config">⚙️ Configuración de precios</button>
-    </nav>
-    <button class="nav-item nav-logout" id="btn-logout">⏻ Cerrar sesión</button>
-  </aside>
+  </header>
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab active" data-tab="inicio">📊 Inicio</button>
+      <button class="tab" data-tab="productos">📦 Productos</button>
+      <button class="tab" data-tab="combos">🎁 Combos</button>
+      <button class="tab" data-tab="config">⚙️ Configuración</button>
+      <button class="tab" data-tab="publicar">🚀 Publicar</button>
+    </div>
 
-  <main class="admin-main">
-
-    <!-- INICIO -->
-    <section id="sec-inicio" class="admin-section">
-      <header class="admin-head">
-        <h2>Inicio</h2>
-        <p>Resumen general del sistema.</p>
-      </header>
-      <div class="stats-grid" id="stats-grid"></div>
+    <section id="tab-inicio" class="tab-content">
+      <div class="stats" id="stats"></div>
       <div class="card">
-        <h3 class="card-title">Accesos rápidos</h3>
+        <h3 class="card-title">Acciones rápidas</h3>
         <div class="actions-row">
-          <button class="btn btn-primary" data-goto="productos">Gestionar productos</button>
-          <button class="btn btn-ghost" data-goto="combos">Gestionar combos</button>
-          <button class="btn btn-ghost" data-goto="config">Configuración de precios</button>
+          <button class="btn btn-yellow" id="seedBtn">📥 Cargar datos iniciales (34 productos + 18 combos)</button>
+          <button class="btn btn-ghost" id="downloadBtn">⬇ Descargar JSON</button>
         </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:10px">Si es la primera vez, carga los datos iniciales del Excel. Luego publica en GitHub para que los gestores vean los combos.</p>
       </div>
     </section>
 
-    <!-- PRODUCTOS -->
-    <section id="sec-productos" class="admin-section" hidden>
-      <header class="admin-head">
-        <div>
-          <h2>Productos</h2>
-          <p>Catálogo, costos y disponibilidad.</p>
-        </div>
-        <button class="btn btn-primary" id="btn-new-product">+ Nuevo producto</button>
-      </header>
+    <section id="tab-productos" class="tab-content" hidden>
       <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap">
+          <h3 class="card-title" style="margin:0">Productos</h3>
+          <button class="btn btn-primary" id="newProductBtn">+ Nuevo producto</button>
+        </div>
         <div class="table-wrap">
-          <table class="admin-table">
-            <thead>
-              <tr>
-                <th>Producto</th>
-                <th>Categoría</th>
-                <th>Presentación</th>
-                <th class="num">Costo USD</th>
-                <th>Estado</th>
-                <th class="num">Acciones</th>
-              </tr>
-            </thead>
-            <tbody id="products-body"></tbody>
-          </table>
+          <table><thead><tr><th>Producto</th><th>Presentación</th><th class="num">Costo USD</th><th>Estado</th><th class="num">Acciones</th></tr></thead>
+          <tbody id="productsBody"></tbody></table>
         </div>
       </div>
     </section>
 
-    <!-- COMBOS -->
-    <section id="sec-combos" class="admin-section" hidden>
-      <header class="admin-head">
-        <div>
-          <h2>Combos oficiales</h2>
-          <p>El precio lo defines tú manualmente y no cambia con los costos.</p>
+    <section id="tab-combos" class="tab-content" hidden>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap">
+          <h3 class="card-title" style="margin:0">Combos oficiales</h3>
+          <button class="btn btn-primary" id="newComboBtn">+ Nuevo combo</button>
         </div>
-        <button class="btn btn-primary" id="btn-new-combo">+ Nuevo combo</button>
-      </header>
-      <div class="combos-admin-grid" id="combos-admin-grid"></div>
+        <div class="combos-grid" id="combosGrid"></div>
+      </div>
     </section>
 
-    <!-- CONFIG -->
-    <section id="sec-config" class="admin-section" hidden>
-      <header class="admin-head">
-        <h2>Configuración de precios</h2>
-        <p>Reglas usadas para calcular los combos personalizados.</p>
-      </header>
-      <form class="card config-form" id="config-form">
+    <section id="tab-config" class="tab-content" hidden>
+      <div class="card">
+        <h3 class="card-title">Configuración de precios (combos personalizados)</h3>
+        <form id="configForm">
+          <div class="grid-2">
+            <div class="field"><label>Entrega (USD)</label><input type="number" id="cfgDelivery" step="0.01" min="0" required></div>
+            <div class="field"><label>Margen (%)</label><input type="number" id="cfgMargin" step="0.1" min="0" required></div>
+            <div class="field"><label>Factor Zelle (%)</label><input type="number" id="cfgZelle" step="0.1" min="0" required></div>
+            <div class="field"><label>Ganancia mínima (USD)</label><input type="number" id="cfgProfit" step="0.01" min="0" required></div>
+            <div class="field"><label>Redondeo (múltiplo de USD)</label><input type="number" id="cfgRounding" step="0.01" min="1" required></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Guardar configuración</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-publicar" class="tab-content" hidden>
+      <div class="card">
+        <h3 class="card-title">🚀 Publicar en GitHub</h3>
+        <div class="aviso"><strong>⚠️ Importante:</strong> Los costos se publican en el JSON. Cualquiera con F12 podría verlos. Para uso normal no es problema; si quieres blindarlo, migra a Supabase.</div>
         <div class="grid-2">
-          <label class="field">
-            <span>Entrega (USD)</span>
-            <input type="number" id="cfg-delivery" step="0.01" min="0" required>
-          </label>
-          <label class="field">
-            <span>Margen (%)</span>
-            <input type="number" id="cfg-margin" step="0.1" min="0" required>
-          </label>
-          <label class="field">
-            <span>Factor Zelle (%)</span>
-            <input type="number" id="cfg-zelle" step="0.1" min="0" required>
-          </label>
-          <label class="field">
-            <span>Ganancia mínima real (USD)</span>
-            <input type="number" id="cfg-profit" step="0.01" min="0" required>
-          </label>
-          <label class="field">
-            <span>Redondeo (múltiplo de USD)</span>
-            <input type="number" id="cfg-round" step="0.01" min="1" required>
-          </label>
+          <div class="field"><label>Repositorio (usuario/repo)</label><input type="text" id="gitRepo" placeholder="ej: miUsuario/ventacien-combos"></div>
+          <div class="field"><label>Token de GitHub</label><input type="password" id="gitToken" placeholder="ghp_..."></div>
         </div>
         <div class="actions-row">
-          <button type="submit" class="btn btn-primary">Guardar configuración</button>
+          <button class="btn btn-primary" id="saveGitBtn">💾 Guardar</button>
+          <button class="btn btn-yellow" id="publishBtn">🚀 Publicar combos-data.json</button>
         </div>
-        <p class="hint">
-          Fórmula: <code>Precio = redondear_arriba( MAX( (costo+entrega)×(1+margen)×(1+zelle) , (costo+entrega+ganancia)×(1+zelle) ) , múltiplo )</code>
-        </p>
-      </form>
+        <p style="font-size:12px;color:var(--muted);margin-top:10px">Token: Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new → marca <strong>repo</strong>.</p>
+      </div>
     </section>
-
-  </main>
-</div>
-
-<!-- ============ MODAL GENÉRICO ============ -->
-<div class="modal-backdrop" id="modal" hidden>
-  <div class="modal" role="dialog" aria-modal="true">
-    <div class="modal-head">
-      <h3 id="modal-title">Título</h3>
-      <button class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
-    </div>
-    <div class="modal-body" id="modal-body"></div>
   </div>
 </div>
 
-<div id="toast" class="toast" hidden></div>
+<div class="overlay" id="productModal"><div class="modal">
+  <div class="modal-head"><h3 id="productModalTitle">Nuevo producto</h3><button class="modal-close" data-close-modal>✕</button></div>
+  <form id="productForm">
+    <div class="field"><label>Nombre *</label><input type="text" id="pName" required></div>
+    <div class="grid-2">
+      <div class="field"><label>Presentación</label><input type="text" id="pPresentation" value="UNIDAD"></div>
+      <div class="field"><label>Costo USD (privado)</label><input type="number" id="pCost" step="0.0001" min="0" value="0"></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px">Si el costo es 0, el gestor verá "CONSULTAR ADMINISTRACIÓN".</p>
+    <div class="field" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="pActive" checked style="width:auto"><label for="pActive" style="margin:0;text-transform:none">Producto activo</label></div>
+    <div class="actions-row"><button type="submit" class="btn btn-primary">Guardar</button><button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button></div>
+  </form>
+</div></div>
 
+<div class="overlay" id="comboModal"><div class="modal">
+  <div class="modal-head"><h3 id="comboModalTitle">Nuevo combo</h3><button class="modal-close" data-close-modal>✕</button></div>
+  <form id="comboForm">
+    <div class="grid-2">
+      <div class="field"><label>Número *</label><input type="number" id="cNumber" min="1" required></div>
+      <div class="field"><label>Nombre visible *</label><input type="text" id="cName" required></div>
+    </div>
+    <div class="field"><label>Precio final USD *</label><input type="number" id="cPrice" step="0.01" min="0" required></div>
+    <div class="field" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="cAvailable" checked style="width:auto"><label for="cAvailable" style="margin:0;text-transform:none">Disponible</label></div>
+    <p style="font-size:13px;font-weight:700;color:var(--azul);margin:16px 0 8px">Contenido del combo</p>
+    <div class="picker">
+      <div class="field" style="margin:0"><label>Producto</label><select id="cProductSelect"></select></div>
+      <div class="field" style="margin:0"><label>Cantidad</label><input type="number" id="cItemQty" step="0.1" min="0.1" value="1"></div>
+      <button type="button" class="btn btn-ghost" id="cAddItem">Añadir</button>
+    </div>
+    <ul class="draft-list" id="draftList"></ul>
+    <div class="actions-row"><button type="submit" class="btn btn-primary">Guardar combo</button><button type="button" class="btn btn-ghost" data-close-modal>Cancelar</button></div>
+  </form>
+</div></div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const PASS = "V3nt4C13nFueg0s2026!";
+const LS_DATA = "vc_combos_data";
+const LS_GIT = "vc_combos_git";
+
+let state = { config:{delivery:2,margin:0.20,zelle:0.05,minProfit:10,rounding:5}, products:[], combos:[] };
+let editingProductId = null;
+let editingComboId = null;
+let draftItems = [];
+
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.from(document.querySelectorAll(s))}
+function money(n){return "$"+Number(n||0).toFixed(2)}
+function qty(n){return Number.isInteger(n)?String(n):String(parseFloat(n.toFixed(2)))}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(m,t){const el=$("#toast");el.textContent=m;el.className="toast "+(t||"");el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,3200)}
+function saveLocal(){localStorage.setItem(LS_DATA,JSON.stringify(state))}
+function loadLocal(){const d=localStorage.getItem(LS_DATA);if(d){try{state=JSON.parse(d)}catch(e){}}}
+
+$("#loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if($("#passInput").value.trim()===PASS){
+    $("#loginScreen").style.display="none";
+    $("#appScreen").style.display="block";
+    loadLocal();renderAll();loadGitConfig();
+  }else{$("#loginErr").textContent="❌ Contraseña incorrecta";$("#passInput").select();}
+});
+
+$$(".tab").forEach(t=>t.addEventListener("click",()=>{
+  $$(".tab").forEach(x=>x.classList.remove("active"));
+  t.classList.add("active");
+  $$(".tab-content").forEach(x=>x.hidden=true);
+  $("#tab-"+t.dataset.tab).hidden=false;
+}));
+
+function renderAll(){renderStats();renderProducts();renderCombos();renderConfig()}
+function renderStats(){
+  const withCost=state.products.filter(p=>Number(p.cost)>0).length;
+  const active=state.products.filter(p=>p.active).length;
+  const availCombos=state.combos.filter(c=>c.available).length;
+  $("#stats").innerHTML=`
+    <div class="stat"><div class="n">${state.products.length}</div><div class="l">Productos</div></div>
+    <div class="stat"><div class="n">${withCost}</div><div class="l">Con costo</div></div>
+    <div class="stat"><div class="n">${active}</div><div class="l">Activos</div></div>
+    <div class="stat"><div class="n">${state.combos.length}</div><div class="l">Combos</div></div>
+    <div class="stat"><div class="n">${availCombos}</div><div class="l">Disponibles</div></div>`;
+}
+
+function renderProducts(){
+  const body=$("#productsBody");
+  if(!state.products.length){body.innerHTML='<tr><td colspan="5" class="empty">No hay productos. Pulsa "+ Nuevo producto" o carga los datos iniciales.</td></tr>';return;}
+  body.innerHTML=state.products.map(p=>{
+    const cost=Number(p.cost)||0;
+    const costHtml=cost>0?money(cost):'<span class="pill warn">SIN COSTO</span>';
+    return `<tr>
+      <td><strong>${esc(p.name)}</strong></td>
+      <td>${esc(p.presentation||"—")}</td>
+      <td class="num">${costHtml}</td>
+      <td><span class="pill ${p.active?"on":"off"}">${p.active?"Activo":"Inactivo"}</span></td>
+      <td class="num"><div class="row-actions">
+        <button class="btn btn-ghost btn-sm" data-edit-p="${esc(p.id)}">Editar</button>
+        <button class="btn btn-ghost btn-sm" data-toggle-p="${esc(p.id)}">${p.active?"Desactivar":"Activar"}</button>
+        <button class="btn btn-danger btn-sm" data-del-p="${esc(p.id)}">✕</button>
+      </div></td>
+    </tr>`;
+  }).join("");
+  $$("[data-edit-p]").forEach(b=>b.addEventListener("click",()=>openProductModal(b.dataset.editP)));
+  $$("[data-toggle-p]").forEach(b=>b.addEventListener("click",()=>{
+    const p=state.products.find(x=>x.id===b.dataset.toggleP);
+    if(p){p.active=!p.active;saveLocal();renderAll();toast("Estado actualizado","ok");}
+  }));
+  $$("[data-del-p]").forEach(b=>b.addEventListener("click",()=>{
+    if(!confirm("¿Eliminar este producto?"))return;
+    const id=b.dataset.delP;
+    if(state.combos.some(c=>c.items.some(i=>i.productId===id))){toast("El producto está en un combo","err");return;}
+    state.products=state.products.filter(p=>p.id!==id);
+    saveLocal();renderAll();toast("Producto eliminado","ok");
+  }));
+}
+
+function renderCombos(){
+  const grid=$("#combosGrid");
+  if(!state.combos.length){grid.innerHTML='<div class="card"><p class="empty">No hay combos. Pulsa "+ Nuevo combo" o carga los datos iniciales.</p></div>';return;}
+  grid.innerHTML=state.combos.map(c=>{
+    const summary=c.items.map(i=>{const p=state.products.find(x=>x.id===i.productId);return p?`${qty(i.qty)} × ${p.name}`:"";}).filter(Boolean).join(" · ");
+    return `<div class="combo-card ${c.available?"":"off"}">
+      <div class="combo-head"><h4>${esc(c.name)}</h4><span class="pill ${c.available?"on":"off"}">${c.available?"Disponible":"Agotado"}</span></div>
+      <div class="combo-price">${money(c.price)}</div>
+      <div class="combo-items">${esc(summary)||"Sin productos"}</div>
+      <div class="row-actions">
+        <button class="btn btn-ghost btn-sm" data-edit-c="${esc(c.id)}">Editar</button>
+        <button class="btn btn-ghost btn-sm" data-toggle-c="${esc(c.id)}">${c.available?"Agotar":"Disponible"}</button>
+        <button class="btn btn-danger btn-sm" data-del-c="${esc(c.id)}">✕</button>
+      </div>
+    </div>`;
+  }).join("");
+  $$("[data-edit-c]").forEach(b=>b.addEventListener("click",()=>openComboModal(b.dataset.editC)));
+  $$("[data-toggle-c]").forEach(b=>b.addEventListener("click",()=>{
+    const c=state.combos.find(x=>x.id===b.dataset.toggleC);
+    if(c){c.available=!c.available;saveLocal();renderAll();toast("Combo actualizado","ok");}
+  }));
+  $$("[data-del-c]").forEach(b=>b.addEventListener("click",()=>{
+    if(!confirm("¿Eliminar este combo?"))return;
+    state.combos=state.combos.filter(c=>c.id!==b.dataset.delC);
+    saveLocal();renderAll();toast("Combo eliminado","ok");
+  }));
+}
+
+function renderConfig(){
+  $("#cfgDelivery").value=state.config.delivery;
+  $("#cfgMargin").value=(state.config.margin*100).toFixed(2);
+  $("#cfgZelle").value=(state.config.zelle*100).toFixed(2);
+  $("#cfgProfit").value=state.config.minProfit;
+  $("#cfgRounding").value=state.config.rounding;
+}
+
+$("#configForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  state.config={
+    delivery:Number($("#cfgDelivery").value)||0,
+    margin:(Number($("#cfgMargin").value)||0)/100,
+    zelle:(Number($("#cfgZelle").value)||0)/100,
+    minProfit:Number($("#cfgProfit").value)||0,
+    rounding:Number($("#cfgRounding").value)||5
+  };
+  saveLocal();toast("Configuración guardada","ok");
+});
+
+$("#newProductBtn").addEventListener("click",()=>openProductModal(null));
+
+function openProductModal(id){
+  editingProductId=id;
+  const p=id?state.products.find(x=>x.id===id):null;
+  $("#productModalTitle").textContent=p?"Editar producto":"Nuevo producto";
+  $("#pName").value=p?p.name:"";
+  $("#pPresentation").value=p?p.presentation:"UNIDAD";
+  $("#pCost").value=p?p.cost:0;
+  $("#pActive").checked=p?p.active:true;
+  $("#productModal").classList.add("open");
+}
+
+$("#productForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("#pName").value.trim();
+  if(!name)return;
+  const data={
+    id:editingProductId||("p_"+Date.now()),
+    name:name,
+    presentation:$("#pPresentation").value.trim()||"UNIDAD",
+    cost:Number($("#pCost").value)||0,
+    active:$("#pActive").checked
+  };
+  if(editingProductId){const idx=state.products.findIndex(p=>p.id===editingProductId);if(idx>=0)state.products[idx]=data;}
+  else{state.products.push(data);}
+  saveLocal();
+  $("#productModal").classList.remove("open");
+  renderAll();toast("Producto guardado","ok");
+});
+
+$("#newComboBtn").addEventListener("click",()=>openComboModal(null));
+
+function openComboModal(id){
+  editingComboId=id;
+  const c=id?state.combos.find(x=>x.id===id):null;
+  $("#comboModalTitle").textContent=c?"Editar combo":"Nuevo combo";
+  $("#cNumber").value=c?c.number:(state.combos.reduce((m,x)=>Math.max(m,x.number||0),0)+1);
+  $("#cName").value=c?c.name:"COMBO "+(state.combos.length+1);
+  $("#cPrice").value=c?c.price:0;
+  $("#cAvailable").checked=c?c.available:true;
+  draftItems=c?c.items.map(i=>({...i})):[];
+  const sel=$("#cProductSelect");
+  sel.innerHTML=state.products.filter(p=>p.active).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.presentation)})</option>`).join("");
+  renderDraftList();
+  $("#comboModal").classList.add("open");
+}
+
+$("#cAddItem").addEventListener("click",()=>{
+  const pid=$("#cProductSelect").value;
+  const q=parseFloat($("#cItemQty").value);
+  if(!pid||isNaN(q)||q<=0)return;
+  const existing=draftItems.find(i=>i.productId===pid);
+  if(existing)existing.qty=Math.round((existing.qty+q)*100)/100;
+  else draftItems.push({productId:pid,qty:q});
+  renderDraftList();
+});
+
+function renderDraftList(){
+  const ul=$("#draftList");
+  if(!draftItems.length){ul.innerHTML='<li class="empty">Sin productos añadidos</li>';return;}
+  ul.innerHTML=draftItems.map(i=>{
+    const p=state.products.find(x=>x.id===i.productId);
+    return `<li><span><span class="q">${qty(i.qty)}</span> ${esc(p?p.name:"Producto")}</span><button type="button" class="btn btn-danger btn-sm" data-rm-draft="${esc(i.productId)}">✕</button></li>`;
+  }).join("");
+  $$("[data-rm-draft]").forEach(b=>b.addEventListener("click",()=>{
+    draftItems=draftItems.filter(i=>i.productId!==b.dataset.rmDraft);
+    renderDraftList();
+  }));
+}
+
+$("#comboForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!draftItems.length){toast("Añade al menos un producto","err");return;}
+  const data={
+    id:editingComboId||("c_"+Date.now()),
+    number:parseInt($("#cNumber").value,10),
+    name:$("#cName").value.trim(),
+    price:Number($("#cPrice").value)||0,
+    available:$("#cAvailable").checked,
+    items:draftItems.map(i=>({...i}))
+  };
+  if(editingComboId){const idx=state.combos.findIndex(c=>c.id===editingComboId);if(idx>=0)state.combos[idx]=data;}
+  else{state.combos.push(data);}
+  state.combos.sort((a,b)=>a.number-b.number);
+  saveLocal();
+  $("#comboModal").classList.remove("open");
+  renderAll();toast("Combo guardado","ok");
+});
+
+$$("[data-close-modal]").forEach(b=>b.addEventListener("click",()=>{
+  $("#productModal").classList.remove("open");
+  $("#comboModal").classList.remove("open");
+}));
+$$(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("open")}));
+
+// ---- SEED ----
+const SEED={
+  config:{delivery:2,margin:0.20,zelle:0.05,minProfit:10,rounding:5},
+  products:[
+    {id:"p1",name:"Pollo 10 lb",presentation:"PAQUETE",cost:9.3,active:true},
+    {id:"p2",name:"Lomo de cerdo deshuesado",presentation:"LB",cost:2.23,active:true},
+    {id:"p3",name:"Salchicha 340g",presentation:"PAQUETE",cost:1.311475409836065,active:true},
+    {id:"p4",name:"Jamonada 400g",presentation:"UNIDAD",cost:1.311475409836065,active:true},
+    {id:"p5",name:"Mortadela 400g",presentation:"UNIDAD",cost:1.311475409836065,active:true},
+    {id:"p6",name:"Codito 250g",presentation:"UNIDAD",cost:0,active:true},
+    {id:"p7",name:"Espagueti 500g",presentation:"UNIDAD",cost:0.8743169398907104,active:true},
+    {id:"p8",name:"Café cubita 460g",presentation:"UNIDAD",cost:10,active:true},
+    {id:"p9",name:"Café cubita 230g",presentation:"UNIDAD",cost:5,active:true},
+    {id:"p10",name:"Pasta de tomate 400g",presentation:"UNIDAD",cost:0,active:true},
+    {id:"p11",name:"Galletas bullet",presentation:"PAQUETE",cost:1.344262295081967,active:true},
+    {id:"p12",name:"Galletas leche",presentation:"PAQUETE",cost:1.595628415300546,active:true},
+    {id:"p13",name:"Galleta Soda",presentation:"PAQUETE",cost:2.173913043478261,active:true},
+    {id:"p14",name:"Pomo aceite 900 ml",presentation:"UNIDAD",cost:2.6775956284153,active:true},
+    {id:"p15",name:"Azucar blanca",presentation:"LB",cost:0.5366120218579234,active:true},
+    {id:"p16",name:"Frijoles negros",presentation:"LB",cost:0.7103825136612022,active:true},
+    {id:"p17",name:"Frijoles colorados",presentation:"LB",cost:0.6557377049180327,active:true},
+    {id:"p18",name:"Arroz",presentation:"LB",cost:0.4218579234972678,active:true},
+    {id:"p19",name:"Lata Refresco",presentation:"UNIDAD",cost:0.5355191256830601,active:true},
+    {id:"p20",name:"Wisky Chanceler",presentation:"UNIDAD",cost:0,active:true},
+    {id:"p21",name:"Cerveza cristal",presentation:"UNIDAD",cost:0.8032786885245902,active:true},
+    {id:"p22",name:"Cerveza bucanero",presentation:"UNIDAD",cost:0.8032786885245902,active:true},
+    {id:"p23",name:"Galletas chiquitas",presentation:"UNIDAD",cost:0.1420765027322404,active:true},
+    {id:"p24",name:"Leche en polvo 250g",presentation:"PAQUETE",cost:2.717391304347826,active:true},
+    {id:"p25",name:"Huevo",presentation:"Fili",cost:3.91304347826087,active:true},
+    {id:"p26",name:"Jabas",presentation:"UNIDAD",cost:0.006557377049180328,active:true},
+    {id:"p27",name:"Lata de jamon de res 850g",presentation:"UNIDAD",cost:3.529411764705882,active:true},
+    {id:"p28",name:"Lata de jamonilla de res 340g",presentation:"UNIDAD",cost:1.60427807486631,active:true},
+    {id:"p29",name:"Lata de jamonilla de cerdo 340g",presentation:"UNIDAD",cost:1.497326203208556,active:true},
+    {id:"p30",name:"Lata de jamonilla de pollo 340g",presentation:"UNIDAD",cost:1.390374331550802,active:true},
+    {id:"p31",name:"Lata de mortadela de pollo especial 340g",presentation:"UNIDAD",cost:1.176470588235294,active:true},
+    {id:"p32",name:"Lata de Atun Desmenuzado 120g",presentation:"UNIDAD",cost:1.390374331550802,active:true},
+    {id:"p33",name:"Lata de Sardina en aceite 120g",presentation:"UNIDAD",cost:1.60427807486631,active:true},
+    {id:"p34",name:"Lata de Sardina en salsa de tomate 120g",presentation:"UNIDAD",cost:1.283422459893048,active:true}
+  ],
+  combos:[
+    {id:"c1",number:1,name:"COMBO 1",price:45,available:true,items:[{productId:"p1",qty:1},{productId:"p2",qty:5.1},{productId:"p3",qty:1},{productId:"p14",qty:1},{productId:"p16",qty:5.1},{productId:"p18",qty:5.1},{productId:"p26",qty:4}]},
+    {id:"c2",number:2,name:"COMBO 2",price:60,available:true,items:[{productId:"p1",qty:1},{productId:"p2",qty:5.1},{productId:"p3",qty:2},{productId:"p4",qty:1},{productId:"p9",qty:1},{productId:"p12",qty:1},{productId:"p14",qty:1},{productId:"p16",qty:5.1},{productId:"p18",qty:5.1},{productId:"p26",qty:4}]},
+    {id:"c3",number:3,name:"COMBO 3",price:55,available:true,items:[{productId:"p1",qty:1},{productId:"p2",qty:5.1},{productId:"p3",qty:2},{productId:"p5",qty:1},{productId:"p14",qty:1},{productId:"p15",qty:2.1},{productId:"p17",qty:2.1},{productId:"p18",qty:5.1},{productId:"p19",qty:6},{productId:"p23",qty:2}]},
+    {id:"c4",number:4,name:"COMBO 4",price:65,available:true,items:[{productId:"p1",qty:1},{productId:"p2",qty:5.1},{productId:"p3",qty:2},{productId:"p4",qty:1},{productId:"p5",qty:1},{productId:"p13",qty:1},{productId:"p14",qty:1},{productId:"p16",qty:5.1},{productId:"p18",qty:5.1},{productId:"p25",qty:1},{productId:"p26",qty:10}]},
+    {id:"c5",number:5,name:"COMBO 5",price:170,available:true,items:[{productId:"p1",qty:2},{productId:"p2",qty:10.1},{productId:"p3",qty:6},{productId:"p4",qty:2},{productId:"p5",qty:2},{productId:"p8",qty:1},{productId:"p11",qty:2},{productId:"p12",qty:2},{productId:"p13",qty:1},{productId:"p14",qty:2},{productId:"p15",qty:10.1},{productId:"p16",qty:10.1},{productId:"p18",qty:20.1},{productId:"p19",qty:6},{productId:"p21",qty:24},{productId:"p23",qty:6},{productId:"p24",qty:1},{productId:"p25",qty:1},{productId:"p26",qty:10}]},
+    {id:"c6",number:6,name:"COMBO 6",price:155,available:true,items:[{productId:"p1",qty:2},{productId:"p2",qty:5.1},{productId:"p3",qty:6},{productId:"p4",qty:2},{productId:"p5",qty:2},{productId:"p8",qty:1},{productId:"p11",qty:2},{productId:"p12",qty:2},{productId:"p13",qty:1},{productId:"p14",qty:2},{productId:"p15",qty:10.1},{productId:"p16",qty:10.1},{productId:"p18",qty:20.1},{productId:"p19",qty:6},{productId:"p22",qty:24},{productId:"p23",qty:5},{productId:"p24",qty:1},{productId:"p25",qty:1},{productId:"p26",qty:10}]},
+    {id:"c7",number:7,name:"COMBO 7",price:125,available:true,items:[{productId:"p1",qty:1},{productId:"p2",qty:5.1},{productId:"p3",qty:6},{productId:"p4",qty:2},{productId:"p5",qty:2},{productId:"p8",qty:1},{productId:"p11",qty:2},{productId:"p12",qty:2},{productId:"p14",qty:2},{productId:"p15",qty:5.1},{productId:"p16",qty:10.1},{productId:"p18",qty:20.1},{productId:"p19",qty:12},{productId:"p21",qty:10},{productId:"p22",qty:10},{productId:"p26",qty:10}]},
+    {id:"c8",number:8,name:"COMBO 8",price:100,available:true,items:[{productId:"p1",qty:1},{productId:"p2",qty:5.1},{productId:"p3",qty:1},{productId:"p4",qty:1},{productId:"p5",qty:1},{productId:"p9",qty:1},{productId:"p11",qty:1},{productId:"p12",qty:1},{productId:"p13",qty:1},{productId:"p14",qty:2},{productId:"p15",qty:5.1},{productId:"p16",qty:5.1},{productId:"p18",qty:5.1},{productId:"p19",qty:6},{productId:"p21",qty:6},{productId:"p22",qty:6},{productId:"p24",qty:1},{productId:"p25",qty:1},{productId:"p26",qty:6}]},
+    {id:"c9",number:9,name:"COMBO 9",price:28,available:true,items:[{productId:"p21",qty:24}]},
+    {id:"c10",number:10,name:"COMBO 10",price:80,available:true,items:[{productId:"p1",qty:1},{productId:"p2",qty:5.1},{productId:"p3",qty:2},{productId:"p4",qty:2},{productId:"p5",qty:2},{productId:"p14",qty:1},{productId:"p16",qty:5.1},{productId:"p18",qty:10.1},{productId:"p22",qty:24}]},
+    {id:"c11",number:11,name:"COMBO 11",price:65,available:true,items:[{productId:"p1",qty:1},{productId:"p2",qty:10.1},{productId:"p3",qty:2},{productId:"p4",qty:2},{productId:"p5",qty:1},{productId:"p14",qty:2}]},
+    {id:"c12",number:12,name:"COMBO 12",price:145,available:true,items:[{productId:"p1",qty:2},{productId:"p2",qty:10.1},{productId:"p3",qty:2},{productId:"p4",qty:2},{productId:"p5",qty:2},{productId:"p9",qty:2},{productId:"p11",qty:1},{productId:"p12",qty:1},{productId:"p14",qty:3},{productId:"p15",qty:10.1},{productId:"p16",qty:5.1},{productId:"p18",qty:20.1},{productId:"p19",qty:12},{productId:"p23",qty:5},{productId:"p24",qty:2},{productId:"p25",qty:1},{productId:"p26",qty:10}]},
+    {id:"c13",number:13,name:"COMBO 13",price:65,available:true,items:[{productId:"p2",qty:10.1},{productId:"p3",qty:2},{productId:"p4",qty:1},{productId:"p5",qty:1},{productId:"p9",qty:1},{productId:"p14",qty:1},{productId:"p16",qty:5.1},{productId:"p18",qty:5.1},{productId:"p25",qty:1}]},
+    {id:"c14",number:14,name:"COMBO 14",price:155,available:true,items:[{productId:"p1",qty:3},{productId:"p2",qty:10.1},{productId:"p3",qty:6},{productId:"p4",qty:2},{productId:"p5",qty:2},{productId:"p8",qty:1},{productId:"p11",qty:2},{productId:"p12",qty:2},{productId:"p14",qty:3},{productId:"p15",qty:10.1},{productId:"p16",qty:10.1},{productId:"p18",qty:20.1},{productId:"p19",qty:6},{productId:"p23",qty:5},{productId:"p24",qty:1},{productId:"p25",qty:1},{productId:"p26",qty:10}]},
+    {id:"c15",number:15,name:"COMBO 15",price:90,available:true,items:[{productId:"p1",qty:1},{productId:"p2",qty:5},{productId:"p3",qty:2},{productId:"p8",qty:1},{productId:"p14",qty:2},{productId:"p15",qty:5.1},{productId:"p17",qty:5.1},{productId:"p18",qty:20.1},{productId:"p24",qty:3}]},
+    {id:"c16",number:16,name:"COMBO 16",price:50,available:true,items:[{productId:"p9",qty:1},{productId:"p11",qty:1},{productId:"p12",qty:1},{productId:"p14",qty:1},{productId:"p15",qty:5.1},{productId:"p16",qty:10.1},{productId:"p18",qty:10.1},{productId:"p29",qty:1},{productId:"p30",qty:1},{productId:"p31",qty:1},{productId:"p32",qty:1},{productId:"p34",qty:1}]},
+    {id:"c17",number:17,name:"COMBO 17",price:95,available:true,items:[{productId:"p8",qty:1},{productId:"p9",qty:1},{productId:"p12",qty:1},{productId:"p13",qty:1},{productId:"p14",qty:2},{productId:"p15",qty:5.1},{productId:"p16",qty:5.1},{productId:"p17",qty:5.1},{productId:"p18",qty:10.1},{productId:"p25",qty:1},{productId:"p27",qty:1},{productId:"p28",qty:2},{productId:"p29",qty:2},{productId:"p30",qty:2},{productId:"p31",qty:2},{productId:"p32",qty:2},{productId:"p33",qty:2},{productId:"p34",qty:2}]},
+    {id:"c18",number:18,name:"COMBO 18",price:145,available:true,items:[{productId:"p1",qty:1},{productId:"p3",qty:2},{productId:"p8",qty:1},{productId:"p9",qty:1},{productId:"p11",qty:1},{productId:"p12",qty:1},{productId:"p13",qty:1},{productId:"p14",qty:3},{productId:"p15",qty:10.1},{productId:"p16",qty:5.1},{productId:"p17",qty:5.1},{productId:"p18",qty:20.1},{productId:"p19",qty:12},{productId:"p21",qty:6},{productId:"p22",qty:6},{productId:"p23",qty:5},{productId:"p24",qty:2},{productId:"p25",qty:1},{productId:"p26",qty:10},{productId:"p27",qty:1},{productId:"p28",qty:2},{productId:"p29",qty:2},{productId:"p30",qty:2},{productId:"p31",qty:2},{productId:"p32",qty:2},{productId:"p33",qty:2},{productId:"p34",qty:2}]}
+  ]
+};
+
+$("#seedBtn").addEventListener("click",()=>{
+  if(!confirm("Esto reemplazará todos los datos actuales con los 34 productos y 18 combos del Excel. ¿Continuar?"))return;
+  state=JSON.parse(JSON.stringify(SEED));
+  saveLocal();renderAll();
+  toast("Datos iniciales cargados","ok");
+});
+
+function loadGitConfig(){
+  const d=localStorage.getItem(LS_GIT);
+  if(d){try{const g=JSON.parse(d);$("#gitRepo").value=g.repo||"";$("#gitToken").value=g.token||"";}catch(e){}}
+}
+function getGitConfig(){return{repo:$("#gitRepo").value.trim(),token:$("#gitToken").value.trim()}}
+
+$("#saveGitBtn").addEventListener("click",()=>{
+  const g=getGitConfig();
+  if(!g.repo||!g.token){toast("Completa repo y token","err");return;}
+  localStorage.setItem(LS_GIT,JSON.stringify(g));
+  toast("Configuración guardada","ok");
+});
+
+$("#publishBtn").addEventListener("click",async()=>{
+  const g=getGitConfig();
+  if(!g.repo||!g.token){toast("Configura repo y token","err");return;}
+  if(!state.products.length||!state.combos.length){toast("Crea productos y combos primero","err");return;}
+  const btn=$("#publishBtn");
+  btn.disabled=true;btn.textContent="⏳ Publicando...";
+  try{
+    const content=JSON.stringify(state,null,2);
+    const url=`https://api.github.com/repos/${g.repo}/contents/combos-data.json`;
+    let sha=null;
+    const getRes=await fetch(url,{headers:{Authorization:`token ${g.token}`,Accept:"application/vnd.github.v3+json"}});
+    if(getRes.ok){const d=await getRes.json();sha=d.sha;}
+    else if(getRes.status!==404){throw new Error(`HTTP ${getRes.status}`);}
+    const body={message:"Actualización de combos VENTACIEN",content:btoa(unescape(encodeURIComponent(content)))};
+    if(sha)body.sha=sha;
+    const putRes=await fetch(url,{method:"PUT",headers:{Authorization:`token ${g.token}`,"Content-Type":"application/json",Accept:"application/vnd.github.v3+json"},body:JSON.stringify(body)});
+    if(!putRes.ok){const err=await putRes.json();throw new Error(err.message||`HTTP ${putRes.status}`);}
+    toast("✅ Publicado. Espera 1-2 min y recarga index.html","ok");
+  }catch(e){toast("❌ "+e.message,"err");console.error(e);}
+  finally{btn.disabled=false;btn.textContent="🚀 Publicar combos-data.json";}
+});
+
+$("#downloadBtn").addEventListener("click",()=>{
+  if(!state.products.length){toast("No hay datos","err");return;}
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.href=url;a.download="combos-data.json";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+  toast("Descargado. Súbelo manualmente a GitHub.","ok");
+});
+</script>
 </body>
 </html>
