@@ -1,72 +1,140 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3fd1">
-<title>VENTACIEN – Panel de Gestores</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<style>
-:root{--b:#0b3fd1;--bd:#082a8f;--y:#ffd400;--bg:#f4f7fc;--t:#10182b;--m:#5b6785}
-*{box-sizing:border-box}body{margin:0;font:16px system-ui,sans-serif;background:var(--bg);color:var(--t)}
-header{background:var(--b);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-header b{color:var(--y);letter-spacing:.5px}nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--bd)}
-nav button{background:none;border:0;color:#fff;padding:8px 12px;border-radius:20px;white-space:nowrap;cursor:pointer}
-nav button.on{background:var(--y);color:#10182b;font-weight:700}
-main{max-width:960px;margin:0 auto;padding:14px}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.card{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 10px #0b3fd122;animation:in .25s}@keyframes in{from{opacity:0;transform:translateY(6px)}}
-.card img{width:100%;height:120px;object-fit:cover;border-radius:10px}.price{background:var(--y);color:#10182b;font-weight:800;padding:4px 12px;border-radius:20px;display:inline-block}
-button.p{background:var(--b);color:#fff;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:600}
-button.y{background:var(--y);color:#10182b;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700}
-button.g{background:#e8edf9;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
-input,select,textarea{width:100%;padding:10px;border:1px solid #c7d0e6;border-radius:10px;font:inherit;margin:4px 0}
-label{font-size:13px;color:var(--m)}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.s{flex:0 0 auto}
-.err{color:#b00020}.mut{color:var(--m);font-size:14px}.big{font-size:34px}
-table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #e3e8f5;text-align:left;font-size:14px}
-#modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:14px;z-index:9}
-#modal .card{max-width:480px;width:100%;max-height:90vh;overflow:auto}pre{white-space:pre-wrap;font:inherit}
-@media print{body *{visibility:hidden}#modal,#modal *{visibility:visible}#modal{position:absolute;background:#fff}.noprint{display:none}}
-</style></head><body>
-<header><div><b>VENTACIEN</b> – PANEL DE GESTORES</div></header>
-<nav id="nav"></nav><main id="app"></main><div id="modal"></div>
-<script>
-// === CONFIGURACIÓN: solo URL y clave ANON (públicas). NUNCA pongas la service_role aquí ===
-const SUPABASE_URL='PEGA_AQUI_TU_PROJECT_URL', SUPABASE_ANON_KEY='PEGA_AQUI_TU_ANON_KEY';
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S={prod:[],combos:[],items:[]},cart=[],tab;
-function toast(m){alert(m)}
-async function load(){const q=await Promise.all([sb.from('productos').select('*').order('nombre'),sb.from('combos').select('*').order('nombre'),sb.from('combo_items').select('*')]);
-  const e=q.find(r=>r.error);if(e)throw e.error;[S.prod,S.combos,S.items]=q.map(r=>r.data||[])}
-async function boot(){
-  $('#nav').innerHTML=[['oficiales','Combos oficiales'],['catalogo','Catálogo'],['armar','Armar combo']].map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
-  $('#nav').onclick=e=>{const k=e.target.dataset.k;if(k)go(k)};
-  try{await load()}catch(e){$('#app').innerHTML='<div class="card err">No se pudo conectar. Revisa la configuración de Supabase.</div>';return}
-  go('oficiales')}
-function go(k){tab=k;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));({oficiales:vOficiales,catalogo:vCatalogo,armar:vArmar})[k]()}
-function vCatalogo(){$('#app').innerHTML=`<input id="q" placeholder="Buscar producto o categoría…"><div class="grid" id="g"></div>`;
- const draw=()=>{const q=$('#q').value.toLowerCase();$('#g').innerHTML=S.prod.filter(p=>p.disponible&&(p.nombre+' '+p.categoria).toLowerCase().includes(q)).map(p=>`<div class="card">${p.imagen_url?`<img src="${esc(p.imagen_url)}" alt="">`:''}<h4>${lbl(p)}</h4><span class="mut">${esc(p.categoria)}</span><p><button class="g" data-a="${p.id}">＋ Al combo</button></p></div>`).join('')||'<p class="mut">Sin productos.</p>'};
- $('#q').oninput=draw;draw();
- $('#g').onclick=e=>{const id=e.target.dataset.a;if(!id)return;const c=cart.find(x=>x.id===id);if(c)c.q++;else if(cart.length>=25)return toast('Máximo 25 productos diferentes.');else cart.push({id,q:1});e.target.textContent='✓ Agregado'}}
-const itemsOf=id=>S.items.filter(i=>i.combo_id===id).map(i=>{const p=S.prod.find(x=>x.id===i.producto_id);return p?`<li>${money(i.cantidad)} × ${lbl(p)}</li>`:''}).join('');
-function vOficiales(){const l=S.combos.filter(c=>c.activo);$('#app').innerHTML=`<input id="q" placeholder="Buscar combo…"><div class="grid" id="g"></div>`;
- const draw=()=>{const q=$('#q').value.toLowerCase();$('#g').innerHTML=l.filter(c=>c.nombre.toLowerCase().includes(q)).map(c=>`<div class="card">${c.imagen_url?`<img src="${esc(c.imagen_url)}" alt="">`:''}<h3>${esc(c.nombre)}</h3><ul>${itemsOf(c.id)}</ul>
-  <span class="price">${money(c.precio_usd)} USD</span> <span class="mut">${c.disponible?'Disponible':'AGOTADO'}</span></div>`).join('')||'<p class="mut">Sin combos.</p>'};$('#q').oninput=draw;draw()}
-function vArmar(){$('#app').innerHTML=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><h3>Productos</h3><input id="q" placeholder="Buscar por nombre o categoría…"><div id="pl"></div></div>
- <div class="card"><h3>Tu combo</h3><div id="ct"></div><div id="pr" class="big"></div><p><button class="y" id="pv">Vista previa para el cliente</button> <button class="g" id="cl">Vaciar</button></p></div></div>`;
- const drawP=()=>{const q=$('#q').value.toLowerCase();$('#pl').innerHTML=S.prod.filter(p=>p.disponible&&(p.nombre+p.categoria).toLowerCase().includes(q)).slice(0,40).map(p=>`<div class="row" style="border-bottom:1px solid #eee;padding:4px 0"><span>${lbl(p)}<br><small class="mut">${esc(p.categoria)}</small></span><button class="g s" data-a="${p.id}">＋</button></div>`).join('')};
- $('#q').oninput=drawP;drawP();
- $('#pl').onclick=e=>{const id=e.target.dataset.a;if(!id)return;const c=cart.find(x=>x.id===id);if(c)c.q++;else if(cart.length>=25)return toast('Máximo 25 productos diferentes.');else cart.push({id,q:1});drawC()};
- $('#cl').onclick=()=>{cart=[];drawC()};$('#pv').onclick=preview;drawC()}
-let tm;function drawC(){$('#ct').innerHTML=cart.map((c,i)=>{const p=S.prod.find(x=>x.id===c.id);return `<div class="row"><span>${lbl(p)}</span><input class="s" style="width:80px" type="number" min="0.5" step="0.5" value="${c.q}" data-i="${i}"><button class="g s" data-r="${i}">✕</button></div>`}).join('')||'<p class="mut">Agrega productos.</p>';
- $('#ct').oninput=e=>{if(e.target.dataset.i!==undefined){cart[e.target.dataset.i].q=parseFloat(e.target.value);price()}};
- $('#ct').onclick=e=>{if(e.target.dataset.r!==undefined){cart.splice(e.target.dataset.r,1);drawC()}};price()}
-let lastPrice=null;
-function price(){clearTimeout(tm);lastPrice=null;const el=$('#pr');if(!cart.length){el.innerHTML='';return}
- if(cart.some(c=>!(c.q>0)))return el.innerHTML='<span class="err">Cantidad inválida</span>';
- tm=setTimeout(async()=>{const{data,error}=await sb.rpc('calcular_combo',{items:cart.map(c=>({producto_id:c.id,cantidad:c.q}))});
-  if(!$('#pr'))return;if(error){el.innerHTML=`<span class="err" style="font-size:18px">${/CONSULTAR/.test(error.message)?'CONSULTAR ADMINISTRACIÓN':esc(error.message)}</span>`;return}
-  lastPrice=data;el.innerHTML=`<span class="price">${money(data)} USD</span>`},250)}
-function comboText(){return`VENTACIEN – COMBO PERSONALIZADO\n\nProductos:\n`+cart.map(c=>{const p=S.prod.find(x=>x.id===c.id);return`- ${money(c.q)} × ${p.nombre}${p.presentacion?' ('+p.presentacion+')':''}`}).join('\n')+`\n\nPRECIO FINAL: ${money(lastPrice)} USD.\n\nEntrega totalmente gratuita en Cienfuegos.`}
-function preview(){if(!cart.length||lastPrice==null)return toast('Completa el combo con un precio válido primero.');const t=comboText(),m=$('#modal');
- m.style.display='flex';m.innerHTML=`<div class="card"><h2 style="background:var(--b);color:var(--y);padding:10px;border-radius:10px">VENTACIEN – COMBO PERSONALIZADO</h2><pre>${esc(t.split('\n').slice(2).join('\n'))}</pre>
- <p class="noprint"><button class="p" id="c1">Copiar</button> <a href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener"><button class="y">WhatsApp</button></a> <button class="g" onclick="print()">Imprimir / PDF</button> <button class="g" onclick="$('#modal').style.display='none'">Cerrar</button></p></div>`;
- $('#c1').onclick=()=>navigator.clipboard.writeText(t).then(()=>toast('Copiado'))}
-boot();
-</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VentaCien – Gestión de Combos</title>
+<meta name="description" content="Consulta los combos oficiales de VentaCien y arma tu combo personalizado.">
+<link rel="stylesheet" href="css/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/ui.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="brand-mark">VC</div>
+      <div class="brand-text">
+        <h1>VENTACIEN</h1>
+        <p>Gestión de combos</p>
+      </div>
+    </div>
+    <nav class="tabs" id="main-tabs">
+      <button class="tab is-active" data-view="combos">Combos oficiales</button>
+      <button class="tab" data-view="custom">Armar combo</button>
+    </nav>
+  </div>
+</header>
+
+<div id="global-alert" class="wrap"></div>
+
+<main class="wrap main">
+
+  <!-- ================= COMBOS OFICIALES ================= -->
+  <section id="view-combos" class="view">
+    <div class="section-head">
+      <h2>Combos oficiales</h2>
+      <p>Contenido y precio final de cada combo. Precios en USD.</p>
+    </div>
+    <div id="combos-grid" class="combos-grid">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  </section>
+
+  <!-- ================= ARMAR COMBO ================= -->
+  <section id="view-custom" class="view" hidden>
+    <div class="section-head">
+      <h2>Arma tu combo personalizado</h2>
+      <p>Selecciona los productos y escribe las cantidades solicitadas por el cliente.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="card-title">1. Buscar producto</h3>
+        <div class="search-box">
+          <input type="search" id="product-search" placeholder="Escribe el nombre del producto…" autocomplete="off">
+          <div id="search-results" class="search-results" hidden></div>
+        </div>
+        <p class="hint" id="catalog-hint"></p>
+
+        <div class="add-row">
+          <label class="field">
+            <span>Cantidad</span>
+            <input type="number" id="add-qty" value="1" min="0.1" step="0.1" inputmode="decimal">
+          </label>
+          <button class="btn btn-primary" id="btn-add" disabled>Agregar</button>
+        </div>
+      </div>
+
+      <div class="card price-card">
+        <h3 class="card-title">Precio final para el cliente</h3>
+        <div id="price-panel" class="price-panel">
+          <p class="price-placeholder">Selecciona productos</p>
+        </div>
+        <p class="hint">Entrega gratuita en Cienfuegos. Precio en USD.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head-row">
+        <h3 class="card-title">2. Productos del combo</h3>
+        <span class="counter" id="items-counter">0 / 25</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="items-table" id="items-table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Presentación</th>
+              <th class="col-qty">Cantidad</th>
+              <th class="col-del"></th>
+            </tr>
+          </thead>
+          <tbody id="items-body">
+            <tr class="empty-row"><td colspan="4">Aún no has agregado productos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-ghost" id="btn-clear">Vaciar combo</button>
+      </div>
+    </div>
+
+    <!-- Presentación para el cliente -->
+    <div class="card" id="presentation-wrap" hidden>
+      <div class="card-head-row">
+        <h3 class="card-title">3. Presentación para el cliente</h3>
+      </div>
+
+      <div class="actions-row no-print">
+        <button class="btn btn-primary" id="btn-copy">Copiar resumen</button>
+        <button class="btn btn-whatsapp" id="btn-whatsapp">Compartir por WhatsApp</button>
+        <button class="btn btn-ghost" id="btn-print">Imprimir / Guardar PDF</button>
+      </div>
+
+      <div id="client-presentation" class="presentation">
+        <!-- generado por JS -->
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <div class="wrap">
+    <p><strong>VENTACIEN</strong> · Combos personalizados · Cienfuegos, Cuba</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" hidden></div>
+
+</body>
+</html>

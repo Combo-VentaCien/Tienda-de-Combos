@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VentaCien – Administración</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/ui.js" defer></script>
+<script src="js/admin.js" defer></script>
+</head>
+<body class="admin-body">
+
+<!-- ============ LOGIN ============ -->
+<div id="login-screen" class="login-screen">
+  <form id="login-form" class="login-card" autocomplete="on">
+    <div class="login-brand">
+      <div class="brand-mark">VC</div>
+      <div>
+        <h1>VENTACIEN</h1>
+        <p>Panel de administración</p>
+      </div>
+    </div>
+    <label class="field">
+      <span>Correo electrónico</span>
+      <input type="email" id="login-email" required autocomplete="username">
+    </label>
+    <label class="field">
+      <span>Contraseña</span>
+      <input type="password" id="login-password" required autocomplete="current-password">
+    </label>
+    <button type="submit" class="btn btn-primary btn-block" id="login-btn">Entrar</button>
+    <p class="error-text" id="login-error" hidden></p>
+  </form>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="admin-app" class="admin-shell" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">VC</div>
+      <div>
+        <strong>VENTACIEN</strong>
+        <small>Administración</small>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item is-active" data-section="inicio">📊 Inicio</button>
+      <button class="nav-item" data-section="productos">📦 Productos</button>
+      <button class="nav-item" data-section="combos">🎁 Combos oficiales</button>
+      <button class="nav-item" data-section="config">⚙️ Configuración de precios</button>
+    </nav>
+    <button class="nav-item nav-logout" id="btn-logout">⏻ Cerrar sesión</button>
+  </aside>
+
+  <main class="admin-main">
+
+    <!-- INICIO -->
+    <section id="sec-inicio" class="admin-section">
+      <header class="admin-head">
+        <h2>Inicio</h2>
+        <p>Resumen general del sistema.</p>
+      </header>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="card">
+        <h3 class="card-title">Accesos rápidos</h3>
+        <div class="actions-row">
+          <button class="btn btn-primary" data-goto="productos">Gestionar productos</button>
+          <button class="btn btn-ghost" data-goto="combos">Gestionar combos</button>
+          <button class="btn btn-ghost" data-goto="config">Configuración de precios</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section id="sec-productos" class="admin-section" hidden>
+      <header class="admin-head">
+        <div>
+          <h2>Productos</h2>
+          <p>Catálogo, costos y disponibilidad.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-new-product">+ Nuevo producto</button>
+      </header>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Presentación</th>
+                <th class="num">Costo USD</th>
+                <th>Estado</th>
+                <th class="num">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="products-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMBOS -->
+    <section id="sec-combos" class="admin-section" hidden>
+      <header class="admin-head">
+        <div>
+          <h2>Combos oficiales</h2>
+          <p>El precio lo defines tú manualmente y no cambia con los costos.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-new-combo">+ Nuevo combo</button>
+      </header>
+      <div class="combos-admin-grid" id="combos-admin-grid"></div>
+    </section>
+
+    <!-- CONFIG -->
+    <section id="sec-config" class="admin-section" hidden>
+      <header class="admin-head">
+        <h2>Configuración de precios</h2>
+        <p>Reglas usadas para calcular los combos personalizados.</p>
+      </header>
+      <form class="card config-form" id="config-form">
+        <div class="grid-2">
+          <label class="field">
+            <span>Entrega (USD)</span>
+            <input type="number" id="cfg-delivery" step="0.01" min="0" required>
+          </label>
+          <label class="field">
+            <span>Margen (%)</span>
+            <input type="number" id="cfg-margin" step="0.1" min="0" required>
+          </label>
+          <label class="field">
+            <span>Factor Zelle (%)</span>
+            <input type="number" id="cfg-zelle" step="0.1" min="0" required>
+          </label>
+          <label class="field">
+            <span>Ganancia mínima real (USD)</span>
+            <input type="number" id="cfg-profit" step="0.01" min="0" required>
+          </label>
+          <label class="field">
+            <span>Redondeo (múltiplo de USD)</span>
+            <input type="number" id="cfg-round" step="0.01" min="1" required>
+          </label>
+        </div>
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Guardar configuración</button>
+        </div>
+        <p class="hint">
+          Fórmula: <code>Precio = redondear_arriba( MAX( (costo+entrega)×(1+margen)×(1+zelle) , (costo+entrega+ganancia)×(1+zelle) ) , múltiplo )</code>
+        </p>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ MODAL GENÉRICO ============ -->
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modal-title">Título</h3>
+      <button class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+</body>
+</html>
