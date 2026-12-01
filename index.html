@@ -34,47 +34,34 @@ input{font-family:inherit;font-size:15px}
 .brand-title .v{color:var(--azul)}
 .brand-title .c{color:var(--amarillo)}
 .brand-title .cart{font-size:24px}
+.brand-sub{font-size:14px;font-weight:700;color:var(--azul-claro);font-style:italic;margin-top:2px}
 
 .tabs{display:flex;gap:8px;background:var(--bg);padding:6px;border-radius:14px}
 .tab{padding:10px 20px;border-radius:10px;font-size:14px;color:var(--azul);transition:.2s;display:flex;align-items:center;gap:6px}
 .tab.active{background:var(--azul);color:#fff;box-shadow:0 4px 10px rgba(10,42,102,.2)}
 
-/* HERO (EL PANDA) */
-.hero{max-width:1100px;margin:20px auto 0;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative}
-.hero-text{flex:1}
-.hero-badge{display:inline-block;background:var(--azul);color:#fff;padding:6px 16px;border-radius:999px;font-size:14px;font-weight:900;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
-.hero-title{font-size:42px;font-weight:900;line-height:1.1;color:var(--azul);margin-bottom:16px;text-shadow:2px 2px 0 #fff;}
-.hero-title span{background:var(--amarillo);padding:0 10px;border-radius:10px;display:inline-block;transform:rotate(-2deg);box-shadow:0 4px 0 #E2E8F0;}
-.hero-sub{font-size:16px;color:var(--muted);font-weight:700;max-width:400px}
-.hero-img-wrap{flex-shrink:0;width:280px;position:relative;display:flex;justify-content:center}
-.hero-img{width:100%;max-height:320px;object-fit:contain;filter:drop-shadow(0 10px 15px rgba(0,0,0,.15))}
-
-/* GLOBO DE TEXTO */
-.speech-bubble{position:relative;background:#fff;border:3px solid var(--azul);border-radius:20px;padding:16px 20px;margin-top:20px;max-width:350px;box-shadow:4px 4px 0 var(--azul)}
-.speech-bubble:after{content:'';position:absolute;bottom:-15px;left:30px;border-width:15px 15px 0;border-style:solid;border-color:var(--azul) transparent transparent transparent}
-.speech-bubble p{font-size:15px;font-weight:800;color:var(--azul);line-height:1.4}
-.speech-bubble .highlight{color:var(--azul-claro);background:var(--amarillo);padding:0 4px;border-radius:4px}
-
 /* MAIN */
 .wrap{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
-.section-head{margin-bottom:24px;text-align:center}
-.section-head h2{font-size:28px;color:var(--azul);font-weight:900}
-.section-head p{color:var(--muted);font-size:15px;font-weight:600;margin-top:4px}
+
+/* TÍTULOS DE SECCIÓN */
+.section-head{margin-bottom:30px;text-align:center;padding: 20px 0;}
+.section-head h2{font-size:38px;color:var(--azul);font-weight:900;margin-bottom:8px;}
+.section-head p{color:var(--azul-claro);font-size:18px;font-weight:700;}
 
 /* COMBOS */
 .combos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
 .combo{background:#fff;border:3px solid var(--linea);border-radius:var(--radio);overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.03);display:flex;flex-direction:column;transition:all .2s}
 .combo:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(0,0,0,.08);border-color:var(--amarillo)}
 .combo-head{background:linear-gradient(135deg, var(--azul), var(--azul-claro));color:#fff;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px solid var(--amarillo)}
-.combo-head h3{font-size:16px;font-weight:900;text-transform:uppercase}
-.combo-price{background:var(--amarillo);color:var(--azul);padding:6px 14px;border-radius:12px;font-weight:900;font-size:18px;white-space:nowrap;box-shadow:0 2px 0 #B58900}
+.combo-head h3{font-size:18px;font-weight:900;text-transform:uppercase;letter-spacing:1px;}
+.combo-price{background:var(--amarillo);color:var(--azul);padding:8px 18px;border-radius:12px;font-weight:900;font-size:20px;white-space:nowrap;box-shadow:0 3px 0 #B58900}
 .combo-body{padding:16px;flex:1;display:flex;flex-direction:column}
-.combo-items{list-style:none;font-size:14px;font-weight:700;flex:1;margin-bottom:16px;}
-.combo-items li{display:flex;gap:10px;padding:6px 0;border-bottom:2px dashed #F1F5F9;color:#475569}
+.combo-items{list-style:none;font-size:15px;font-weight:700;flex:1;margin-bottom:16px;}
+.combo-items li{display:flex;gap:12px;padding:8px 0;border-bottom:2px dashed #F1F5F9;color:#475569;align-items:center;}
 .combo-items li:last-child{border-bottom:0}
-.combo-items .q{font-weight:900;color:var(--azul);min-width:32px;flex:none}
-.combo-foot{padding:12px 16px;background:#F8FAFC;border-top:2px solid var(--linea);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);font-weight:800}
-.badge{font-size:12px;font-weight:900;padding:4px 12px;border-radius:8px;text-transform:uppercase}
+.combo-items .q{background:var(--azul);color:#fff;font-weight:900;padding:2px 8px;border-radius:8px;font-size:13px;min-width:32px;text-align:center;flex:none}
+.combo-foot{padding:14px 16px;background:#F8FAFC;border-top:2px solid var(--linea);display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:800}
+.badge{font-size:13px;font-weight:900;padding:4px 12px;border-radius:8px;text-transform:uppercase}
 .badge.on{background:#DCFCE7;color:#166534}
 
 /* ARMAR COMBO */
@@ -117,7 +104,7 @@ input{font-family:inherit;font-size:15px}
 .btn-sm{padding:8px 16px;font-size:14px;border-radius:10px}
 .hint{font-size:14px;color:var(--muted);font-weight:700;margin-top:10px}
 
-/* CAJA DE PRECIO (ESTILO POSTER) */
+/* CAJA DE PRECIO */
 .price-card{border:4px solid var(--amarillo);background:#FFFDF5;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:200px;border-radius:var(--radio);box-shadow:0 8px 20px rgba(255,193,7,.2);position:relative}
 .price-placeholder{color:var(--muted);font-size:18px;font-weight:900}
 .price-big{font-size:58px;font-weight:900;color:var(--azul);letter-spacing:-2px;line-height:1;text-shadow:2px 2px 0 #fff;}
@@ -164,11 +151,8 @@ table.items input.qty:focus{border-color:var(--azul)}
 @media print{body *{visibility:hidden}#presentation,#presentation *{visibility:visible}#presentation{position:absolute;left:0;top:0;width:100%;border:0;background:#fff;padding:0}.no-print{display:none!important}}
 
 @media(max-width:768px){
-  .hero{flex-direction:column-reverse;text-align:center;gap:10px;margin-top:10px}
-  .hero-text{display:flex;flex-direction:column;align-items:center}
-  .hero-title{font-size:32px}
-  .hero-img-wrap{width:220px}
-  .speech-bubble{margin:10px auto}
+  .section-head h2{font-size:28px;}
+  .section-head p{font-size:16px;}
   .hdr-in{flex-direction:column;align-items:stretch}
   .tabs{width:100%;justify-content:center}
   .tab{flex:1;padding:10px 8px;font-size:13px}
@@ -183,8 +167,11 @@ table.items input.qty:focus{border-color:var(--azul)}
 <header class="header">
   <div class="hdr-in">
     <div class="brand">
-      <div class="brand-title">
-        <span class="v">Venta</span><span class="c">Cien</span><span class="cart">🛒</span>
+      <div>
+        <div class="brand-title">
+          <span class="v">Venta</span><span class="c">Cien</span><span class="cart">🛒</span>
+        </div>
+        <div class="brand-sub">¡Personaliza tu combo a tu gusto!</div>
       </div>
     </div>
     <nav class="tabs">
@@ -194,34 +181,19 @@ table.items input.qty:focus{border-color:var(--azul)}
   </div>
 </header>
 
-<!-- HERO CON EL PANDA -->
-<div class="hero">
-  <div class="hero-text">
-    <span class="hero-badge">¡El más amigable!</span>
-    <h1 class="hero-title">¡Personaliza<br><span>tu combo</span><br>a tu gusto!</h1>
-    
-    <div class="speech-bubble">
-      <p>Escríbeme y <span class="highlight">con mucho gusto</span> te preparo tu presupuesto 🥰</p>
-    </div>
-  </div>
-  
-  <div class="hero-img-wrap">
-    <!-- Aquí va la imagen del panda. Pon tu imagen en imagenes/panda.png -->
-    <img src="imagenes/panda.png" alt="Panda VentaCien" class="hero-img" onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'font-size:100px;text-align:center;\'>🐼</div>';">
-  </div>
-</div>
-
 <main class="wrap">
   <section id="view-combos">
-    <div class="section-head" style="margin-top:20px;">
+    <!-- TEXTO LIMPIO COMO LO PEDISTE -->
+    <div class="section-head">
       <h2>Combos Disponibles</h2>
       <p>Elige un combo oficial o modifícalo a tu gusto.</p>
     </div>
+    
     <div class="combos-grid" id="combosGrid"><div class="card"><p class="hint">Cargando combos...</p></div></div>
   </section>
 
   <section id="view-custom" hidden>
-    <div class="section-head" style="margin-top:20px;">
+    <div class="section-head">
       <h2 id="customTitle">Arma tu Combo</h2>
       <p>Agrega los productos que el cliente necesite. El panda hace el cálculo 🐼.</p>
     </div>
@@ -290,8 +262,8 @@ function toast(m,t){const el=$("#toast");el.textContent=m;el.className="toast "+
 $$(".tab").forEach(t=>t.addEventListener("click",()=>{
   $$(".tab").forEach(x=>x.classList.remove("active"));
   t.classList.add("active");
-  $("#view-combos").hidden=t.dataset.view!=="combos";
-  $("#view-custom").hidden=t.dataset.view!=="custom";
+  $("#view-combos").hidden = t.dataset.view !== "combos";
+  $("#view-custom").hidden = t.dataset.view !== "custom";
   window.scrollTo({top:0,behavior:"smooth"});
 }));
 
@@ -348,10 +320,8 @@ window.loadComboForCustomization = function(comboId) {
   const combo = state.combos.find(c => c.id === comboId);
   if (!combo) return;
 
-  // 1. Limpiar el combo personalizado actual
   state.items = [];
 
-  // 2. Copiar los productos del combo oficial
   combo.items.forEach(ci => {
     const p = state.products.find(x => x.id === ci.productId);
     if (p) {
@@ -365,20 +335,16 @@ window.loadComboForCustomization = function(comboId) {
     }
   });
 
-  // 3. Cambiar de pestaña visualmente
   $$(".tab").forEach(t => t.classList.remove("active"));
   document.querySelector('.tab[data-view="custom"]').classList.add("active");
   $("#view-combos").hidden = true;
   $("#view-custom").hidden = false;
 
-  // 4. Actualizar título para que sepa de dónde viene
   $("#customTitle").innerHTML = `Arma tu Combo <br><span style="font-size:16px; color:var(--azul-claro);">Basado en: ${esc(combo.name)}</span>`;
 
-  // 5. Renderizar y calcular el nuevo precio automáticamente
   renderItems();
   calculatePrice();
 
-  // 6. Subir la pantalla y avisar
   window.scrollTo({ top: 0, behavior: 'smooth' });
   toast("Combo copiado. ¡Modifícalo a tu gusto!", "ok");
 };
